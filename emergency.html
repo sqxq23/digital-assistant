@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Экстренная помощь (SOS) и памятка — Цифровой помощник</title>
+  <meta name="description" content="Спокойный пошаговый план действий, если вы назвали код из СМС, перевели деньги или перешли по подозрительной ссылке, а также памятка для печати.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти к содержанию</a>
+
+  <div class="utility-bar" role="region" aria-label="Настройки чтения">
+    <div class="container utility-bar__inner">
+      <div class="utility-hotline">
+        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Размер шрифта">
+          <span class="a11y-group__title">Шрифт:</span>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+        </div>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__top">
+      <a href="index.html" class="brand">
+        <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Цифровой помощник</span>
+          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+        </span>
+      </a>
+      <div class="header-cta">
+        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
+    </div>
+
+    <div class="site-nav-wrap" id="site-nav-wrap">
+      <div class="container">
+        <nav class="site-nav" aria-label="Главное меню сайта">
+          <a href="index.html">Главная</a>
+          <a href="schemes.html">Схемы обмана</a>
+          <a href="guides.html">Уроки защиты</a>
+          <a href="simulator.html">Тренажёр</a>
+          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="about.html">О проекте</a>
+          <a href="emergency.html" class="nav-sos" aria-current="page">Что делать (SOS)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Путь по сайту">
+          <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Экстренная помощь (SOS)</span>
+        </nav>
+        <h1>Экстренный план действий, если обман уже случился</h1>
+        <p class="lead">Самое главное — не вините себя и не паникуйте. На уловки попадаются даже специалисты. Выполните нужные шаги спокойно и по порядку.</p>
+      </div>
+    </section>
+
+    <section class="section no-print" id="sos-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Первые 15 минут</span>
+            <h2>Выберите, что именно произошло</h2>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#sos-section">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div class="sos-card">
+          <div class="sos-scenarios" role="group" aria-label="Выбор ситуации">
+            <button type="button" class="sos-scenario-btn" data-sos="code" aria-pressed="true">Назвал код из СМС / пароль</button>
+            <button type="button" class="sos-scenario-btn" data-sos="money" aria-pressed="false">Перевёл деньги / назвал карту</button>
+            <button type="button" class="sos-scenario-btn" data-sos="link" aria-pressed="false">Перешёл по ссылке / поставил .apk</button>
+            <button type="button" class="sos-scenario-btn" data-sos="messenger" aria-pressed="false">Взломали WhatsApp / Telegram</button>
+          </div>
+
+          <h3 id="sos-title">Если вы назвали код из СМС или пароль</h3>
+          <p id="sos-subtitle" style="color: var(--text-secondary);">Действуйте спокойно и по порядку — первые 15 минут самые важные:</p>
+
+          <ul class="sos-checklist" id="sos-checklist"></ul>
+
+          <div class="grid-3">
+            <div class="card" style="background: var(--navy-50);">
+              <strong style="color: var(--danger); font-size:1.25rem;">Оборот карты</strong>
+              <strong>Горячая линия вашего банка</strong>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">Звоните строго по номеру, напечатанному на задней стороне пластиковой карты.</p>
+            </div>
+            <div class="card" style="background: var(--navy-50);">
+              <strong style="color: var(--danger); font-size:1.25rem;">102 или 112</strong>
+              <strong>Полиция и единая служба</strong>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">Бесплатный вызов с любого телефона для подачи заявления и получения талона.</p>
+            </div>
+            <div class="card" style="background: var(--navy-50);">
+              <strong style="color: var(--navy-800); font-size:1.25rem;">МФЦ / «Мои документы»</strong>
+              <strong>Восстановление Госуслуг</strong>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">Сотрудники помогут восстановить доступ и оформить самозапрет с паспортом.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Памятка для печати -->
+    <section class="section section--white" id="memo">
+      <div class="container">
+        <div class="section-header no-print">
+          <div class="section-header__text">
+            <span class="eyebrow">Семейная памятка</span>
+            <h2>Лист безопасности для печати (формат А4)</h2>
+            <p class="lead">Впишите сюда телефоны близких и вашего банка, нажмите «Распечатать» и положите лист возле домашнего телефона или на холодильник.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="print-memo-btn">
+            🖨 Распечатать памятку (А4)
+          </button>
+        </div>
+
+        <div class="memo-card">
+          <h2 style="margin-bottom: 6px;">Памятка «Цифровой помощник» — держите рядом с телефоном</h2>
+          <p style="margin-top: 0; color: var(--text-secondary);">Если незнакомый голос по телефону пугает или торопит — остановитесь и прочитайте эти строки:</p>
+
+          <div class="grid-2" style="margin-top:20px;">
+            <div>
+              <h3>5 правил безопасности</h3>
+              <ol style="padding-left:22px; margin:0; display:flex; flex-direction:column; gap:10px;">
+                <li><strong>Положите трубку</strong>, если говорят про «безопасный счёт», кредит или ДТП с родственником.</li>
+                <li><strong>Никогда не диктуйте коды из СМС</strong> (4 или 6 цифр) и три цифры с оборота карты.</li>
+                <li><strong>Перезвоните сами</strong> близким или в банк по номеру, записанному ниже.</li>
+                <li><strong>Не ставьте программы</strong> по просьбе звонящих и не открывайте файлы <code>.apk</code>.</li>
+                <li><strong>Советуйтесь с родными</strong> перед любым крупным переводом денег.</li>
+              </ol>
+            </div>
+
+            <div class="memo-contacts">
+              <h3 style="margin-bottom: 4px;">Мои проверенные номера</h3>
+              <div class="memo-field">
+                <label for="memo-family-name">Кому позвонить в первую очередь (имя):</label>
+                <input type="text" id="memo-family-name" placeholder="Например: Дочь Елена">
+              </div>
+              <div class="memo-field">
+                <label for="memo-family-phone">Телефон близкого человека:</label>
+                <input type="tel" id="memo-family-phone" placeholder="+7 (___) ___-__-__">
+              </div>
+              <div class="memo-field">
+                <label for="memo-bank-phone">Настоящий телефон моего банка (с оборота карты):</label>
+                <input type="tel" id="memo-bank-phone" placeholder="Например: 900 или 8-800-...">
+              </div>
+              <p style="margin: 4px 0 0 0; font-size: 0.9rem;">
+                <strong>Единая служба спасения / Полиция:</strong> 112 и 102 (бесплатно)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Портал «Цифровой помощник»</h3>
+          <p style="color: var(--text-on-dark-muted); margin: 0; font-size: 0.92rem;">Спокойная помощь в сложной ситуации и семейная памятка безопасности.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Обучение</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная страница</a></li>
+            <li><a href="schemes.html">Энциклопедия схем</a></li>
+            <li><a href="guides.html">Пошаговые уроки</a></li>
+            <li><a href="simulator.html">Тренажёр и тест</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Справочник</h3>
+          <ul class="footer-links">
+            <li><a href="glossary.html">Словарь терминов</a></li>
+            <li><a href="glossary.html#faq">Частые вопросы</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="emergency.html">Экстренный план (SOS)</a></li>
+            <li><a href="emergency.html#memo">Памятка для печати (А4)</a></li>
+            <li><span style="color:#FFFFFF;">Полиция: 102 / 112</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Проект «Цифровой помощник»</span>
+        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

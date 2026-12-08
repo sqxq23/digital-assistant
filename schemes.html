@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Схемы обмана — Цифровой помощник</title>
+  <meta name="description" content="Подробный справочник мошеннических схем против пожилых людей: звонки от «банка», Госуслуги, продление сим-карты, взлом мессенджеров и фейковые выплаты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти к содержанию</a>
+
+  <div class="utility-bar" role="region" aria-label="Настройки чтения">
+    <div class="container utility-bar__inner">
+      <div class="utility-hotline">
+        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Размер шрифта">
+          <span class="a11y-group__title">Шрифт:</span>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+        </div>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__top">
+      <a href="index.html" class="brand">
+        <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Цифровой помощник</span>
+          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+        </span>
+      </a>
+      <div class="header-cta">
+        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
+    </div>
+
+    <div class="site-nav-wrap" id="site-nav-wrap">
+      <div class="container">
+        <nav class="site-nav" aria-label="Главное меню сайта">
+          <a href="index.html">Главная</a>
+          <a href="schemes.html" aria-current="page">Схемы обмана</a>
+          <a href="guides.html">Уроки защиты</a>
+          <a href="simulator.html">Тренажёр</a>
+          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="about.html">О проекте</a>
+          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Путь по сайту">
+          <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Схемы обмана</span>
+        </nav>
+        <h1>Энциклопедия мошеннических схем</h1>
+        <p class="lead">Злоумышленники меняют декорации, но сценарий всегда строится по одному шаблону: вызвать тревогу, запретить советоваться и получить код из СМС или перевод. Выберите категорию ниже.</p>
+      </div>
+    </section>
+
+    <section class="section" id="schemes-catalog">
+      <div class="container">
+        <div class="section-header">
+          <div class="filter-bar" role="group" aria-label="Фильтр по каналу связи">
+            <button type="button" class="filter-btn" data-scheme-filter="all" aria-pressed="true">Все схемы (8)</button>
+            <button type="button" class="filter-btn" data-scheme-filter="calls" aria-pressed="false">Телефонные звонки</button>
+            <button type="button" class="filter-btn" data-scheme-filter="sms" aria-pressed="false">СМС и Госуслуги</button>
+            <button type="button" class="filter-btn" data-scheme-filter="messengers" aria-pressed="false">Мессенджеры</button>
+            <button type="button" class="filter-btn" data-scheme-filter="sites" aria-pressed="false">Сайты и файлы</button>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#schemes-catalog">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <article class="scheme-card" data-scheme-category="calls">
+            <span class="tag tag--danger">Звонки • Очень часто</span>
+            <h2 style="margin-top:8px;">1. «Служба безопасности банка» и «безопасный счёт»</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Звонят от имени банка, Центробанка или «следователя» и сообщают, что кто-то прямо сейчас берёт на вас кредит или снимает деньги.
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Просят снять накопления, взять «встречный кредит» и положить деньги через банкомат на «безопасный резервный счёт». На самом деле это счёт преступников.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Положите трубку. Настоящие банки и Центробанк никогда не предлагают «безопасные счета». При сомнении позвоните по номеру с оборота вашей карты.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="calls" id="scheme-sim">
+            <span class="tag tag--danger">Звонки • Новая волна</span>
+            <h2 style="margin-top:8px;">2. «Заканчивается срок действия сим-карты»</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Представляются вашим сотовым оператором и пугают, что ночью номер заблокируют, если не продлить договор по телефону.
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Договоры на мобильную связь бессрочные. Под видом «продления» у вас спрашивают код из СМС, а это код восстановления пароля от Госуслуг.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Скажите «Я зайду в салон связи сам» и завершите звонок. Никаких кодов не называйте.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="sms" id="scheme-courier">
+            <span class="tag tag--danger">СМС и звонки</span>
+            <h2 style="margin-top:8px;">3. «Посылка / заказное письмо / замена домофона или счётчиков»</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Звонят от имени Почты, курьерской службы, поликлиники или управляющей компании: обещают доставку или новые ключи от подъезда.
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Для «подтверждения адреса» или «записи в электронную очередь» просят продиктовать 4–6 цифр из СМС, пришедших от Госуслуг.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Коды от Госуслуг никогда не используются для выдачи посылок или ключей от домофона. Кладите трубку.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="sms">
+            <span class="tag tag--danger">СМС и Госуслуги</span>
+            <h2 style="margin-top:8px;">4. Поддельное СМС о «взломе Госуслуг» с телефоном «горячей линии»</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Приходит СМС: «Ваш аккаунт взломан, подана заявка на доверенность, срочно позвоните по номеру +7 (9...)».
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Вы сами перезваниваете испуганным голосом, и на том конце «специалист» начинает выманивать паспортные данные, коды и переводы.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Не звоните на номера из тревожных СМС. Зайдите в официальное приложение Госуслуги или попросите близких проверить ваш профиль.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="messengers">
+            <span class="tag tag--danger">Мессенджеры</span>
+            <h2 style="margin-top:8px;">5. «Проголосуй за племянницу» или «Одолжи до завтра» от знакомого</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                В WhatsApp или Telegram пишет подруга, сосед или бывший коллега с просьбой проголосовать по ссылке или срочно перевести деньги.
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Страницу знакомого уже взломали. По ссылке вас просят «подтвердить вход» кодом из СМС — и крадут ваш аккаунт, чтобы просить деньги у ваших родных.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                По ссылке не переходите, денег не отправляйте. Позвоните знакомому обычным телефонным звонком и предупредите его.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="calls">
+            <span class="tag tag--danger">Звонки • Давление на чувства</span>
+            <h2 style="margin-top:8px;">6. «Родственник попал в беду / ДТП»</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Плачущий голос (или подделанный нейросетью голос) говорит: «Бабушка/мама, я сбил человека, срочно нужны деньги, передай курьеру».
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Не дают положить трубку, держат на линии, чтобы вы не успели дозвониться до настоящего родственника и проверить, где он.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Сразу сбросьте вызов и наберите привычный номер сына, дочери или внука. Спросите ваше семейное кодовое слово.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="sites" id="scheme-apk">
+            <span class="tag tag--danger">Мессенджеры и файлы</span>
+            <h2 style="margin-top:8px;">7. Вирусный файл .apk под видом «фото» или «списка»</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Присылают файл вроде <code>Это_ты_на_фото.apk</code> или <code>Список_льготников.apk</code> (иногда предлагают скачать «защиту банка»).
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                Это установочная программа-вирус для смартфонов Android. После установки преступники видят все ваши входящие СМС с кодами.
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Никогда не открывайте файлы с окончанием <code>.apk</code> и не ставьте программы по просьбе звонящих.
+              </div>
+            </div>
+          </article>
+
+          <article class="scheme-card" data-scheme-category="sites">
+            <span class="tag tag--danger">Сайты и реклама</span>
+            <h2 style="margin-top:8px;">8. Фейковые «компенсации пенсионерам» и поддельные сайты</h2>
+            <div class="scheme-columns">
+              <div class="scheme-box">
+                <strong>Как начинается</strong>
+                Яркая реклама обещает «положенную каждому пенсионеру выплату в 15 000 ₽» или большую скидку на билеты и лекарства.
+              </div>
+              <div class="scheme-box scheme-box--danger">
+                <strong>В чём подвох</strong>
+                На сайте-двойнике просят ввести все данные банковской карты, включая три цифры с оборота (CVC), «для проверки счёта» или «комиссии».
+              </div>
+              <div class="scheme-box scheme-box--safe">
+                <strong>Правильный ответ</strong>
+                Для получения официальной выплаты три цифры с оборота карты не нужны никогда. Проверяйте льготы только на <code>gosuslugi.ru</code> или в МФЦ.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Портал «Цифровой помощник»</h3>
+          <p style="color: var(--text-on-dark-muted); margin: 0; font-size: 0.92rem;">Бесплатный образовательный портал по защите старшего поколения от телефонного и интернет-мошенничества.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Обучение</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная страница</a></li>
+            <li><a href="schemes.html">Энциклопедия схем</a></li>
+            <li><a href="guides.html">Пошаговые уроки</a></li>
+            <li><a href="simulator.html">Тренажёр и тест</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Справочник</h3>
+          <ul class="footer-links">
+            <li><a href="glossary.html">Словарь терминов</a></li>
+            <li><a href="glossary.html#faq">Частые вопросы</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="emergency.html">Экстренный план (SOS)</a></li>
+            <li><a href="emergency.html#memo">Памятка для печати (А4)</a></li>
+            <li><span style="color:#FFFFFF;">Полиция: 102 / 112</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Проект «Цифровой помощник»</span>
+        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

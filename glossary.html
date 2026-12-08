@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Словарь и частые вопросы — Цифровой помощник</title>
+  <meta name="description" content="Простой словарь интернет-терминов (фишинг, вишинг, самозапрет, дипфейк, CVC) и ответы на частые вопросы пожилых людей о безопасности.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти к содержанию</a>
+
+  <div class="utility-bar" role="region" aria-label="Настройки чтения">
+    <div class="container utility-bar__inner">
+      <div class="utility-hotline">
+        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Размер шрифта">
+          <span class="a11y-group__title">Шрифт:</span>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+        </div>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__top">
+      <a href="index.html" class="brand">
+        <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Цифровой помощник</span>
+          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+        </span>
+      </a>
+      <div class="header-cta">
+        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
+    </div>
+
+    <div class="site-nav-wrap" id="site-nav-wrap">
+      <div class="container">
+        <nav class="site-nav" aria-label="Главное меню сайта">
+          <a href="index.html">Главная</a>
+          <a href="schemes.html">Схемы обмана</a>
+          <a href="guides.html">Уроки защиты</a>
+          <a href="simulator.html">Тренажёр</a>
+          <a href="glossary.html" aria-current="page">Словарь и вопросы</a>
+          <a href="about.html">О проекте</a>
+          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Путь по сайту">
+          <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Словарь и вопросы</span>
+        </nav>
+        <h1>Словарь терминов и ответы на частые вопросы</h1>
+        <p class="lead">Объясняем непонятные слова простым русским языком и отвечаем на вопросы, которые чаще всего задают на занятиях.</p>
+      </div>
+    </section>
+
+    <section class="section" id="glossary-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Словарь</span>
+            <h2>Сложные слова — простыми словами</h2>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#glossary-section">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <label for="glossary-search" class="sr-only">Поиск по словарю терминов</label>
+          <input type="search" id="glossary-search" class="search-input" placeholder="Поиск слова (например: фишинг, самозапрет, СМС, дипфейк)...">
+        </div>
+
+        <div id="glossary-list" class="grid-2"></div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Вопросы и ответы</span>
+            <h2>Частые сомнения и мифы</h2>
+            <p class="lead">Нажмите на вопрос, чтобы открыть подробный ответ.</p>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#faq">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Правда ли, что деньги могут списать, если просто сказать слово «Да» по телефону?</summary>
+            <p>Нет, одного слова «Да» недостаточно для оформления кредита или списания денег со счёта. Но разговор с незнакомцами всё равно опасен тем, что они постепенно выманивают код из СМС или данные карты. Поэтому лучше не спорить, а сразу класть трубку.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Почему на экране высветился настоящий номер моего банка или знакомого?</summary>
+            <p>Современные программы позволяют подменять номер или звонить через интернет с похожим названием профиля. Поэтому никогда не доверяйте слепо картинке или цифрам на экране: если разговор кажется тревожным, сбросьте вызов и наберите номер банка вручную с обратной стороны карты.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Безопасно ли пользоваться приложением банка и Госуслугами на телефоне?</summary>
+            <p>Да, официальные приложения банков и Госуслуг надёжно защищены. Главная опасность — не сама программа, а передача кода из СМС посторонним или установка неизвестных файлов по ссылкам из сообщений.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли записывать пароли в бумажную тетрадь?</summary>
+            <p>Да, если тетрадь лежит дома в надёжном месте, а не в сумочке и не сфотографирована на телефон. Главное — не используйте одинаковый пароль вроде даты рождения на всех сайтах сразу.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Мне позвонили и назвали мои имя, отчество и даже адрес. Значит, это точно из официальной службы?</summary>
+            <p>Нет. Имя, отчество и телефон могут попасть к мошенникам из старых рекламных баз и доставок. Знание вашей фамилии не доказывает, что звонит сотрудник банка или полиции.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Если я уже продиктовал код, но денег на карте почти нет — можно не волноваться?</summary>
+            <p>Волноваться не нужно, но действовать важно: получив код от Госуслуг, мошенники иногда пытаются оформить микрозайм на ваше имя. Откройте <a href="emergency.html">раздел экстренной помощи</a> и спокойно пройдите первые 4 шага.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Портал «Цифровой помощник»</h3>
+          <p style="color: var(--text-on-dark-muted); margin: 0; font-size: 0.92rem;">Понятные разъяснения и ответы на вопросы о цифровой безопасности.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Обучение</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная страница</a></li>
+            <li><a href="schemes.html">Энциклопедия схем</a></li>
+            <li><a href="guides.html">Пошаговые уроки</a></li>
+            <li><a href="simulator.html">Тренажёр и тест</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Справочник</h3>
+          <ul class="footer-links">
+            <li><a href="glossary.html">Словарь терминов</a></li>
+            <li><a href="glossary.html#faq">Частые вопросы</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="emergency.html">Экстренный план (SOS)</a></li>
+            <li><a href="emergency.html#memo">Памятка для печати (А4)</a></li>
+            <li><span style="color:#FFFFFF;">Полиция: 102 / 112</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Проект «Цифровой помощник»</span>
+        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

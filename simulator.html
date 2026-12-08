@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр и тест — Цифровой помощник</title>
+  <meta name="description" content="Безопасный практический тренажёр распознавания телефонного и интернет-обмана (8 ситуаций) и проверочный тест из 8 вопросов.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти к содержанию</a>
+
+  <div class="utility-bar" role="region" aria-label="Настройки чтения">
+    <div class="container utility-bar__inner">
+      <div class="utility-hotline">
+        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Размер шрифта">
+          <span class="a11y-group__title">Шрифт:</span>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+        </div>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__top">
+      <a href="index.html" class="brand">
+        <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Цифровой помощник</span>
+          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+        </span>
+      </a>
+      <div class="header-cta">
+        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
+    </div>
+
+    <div class="site-nav-wrap" id="site-nav-wrap">
+      <div class="container">
+        <nav class="site-nav" aria-label="Главное меню сайта">
+          <a href="index.html">Главная</a>
+          <a href="schemes.html">Схемы обмана</a>
+          <a href="guides.html">Уроки защиты</a>
+          <a href="simulator.html" aria-current="page">Тренажёр</a>
+          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="about.html">О проекте</a>
+          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Путь по сайту">
+          <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Тренажёр</span>
+        </nav>
+        <h1>Практический тренажёр и проверочный тест</h1>
+        <p class="lead">Попробуйте распознать реальные уловки на экране телефона. Ошибаться здесь полезно и совершенно безопасно.</p>
+      </div>
+    </section>
+
+    <!-- Тренажёр -->
+    <section class="section" id="sim-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Часть 1 • Тренажёр ситуаций</span>
+            <h2>Распознай обман (8 примеров)</h2>
+            <p class="lead">Внимательно прочитайте текст на экране телефона — среди 8 ситуаций есть как уловки, так и настоящие безопасные уведомления.</p>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#sim-section">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div class="simulator-shell">
+          <div class="simulator-topbar">
+            <div class="simulator-nav" id="sim-dots" aria-label="Выбор ситуации"></div>
+            <strong id="sim-score-badge">Распознано верно: 0 из 8</strong>
+          </div>
+
+          <div class="simulator-grid">
+            <div class="phone-mockup" aria-label="Сообщение на экране телефона">
+              <div class="phone-screen">
+                <div class="phone-header">
+                  <div class="phone-sender" id="sim-sender">Отправитель</div>
+                  <span class="phone-channel" id="sim-channel">Канал</span>
+                </div>
+                <div class="phone-body">
+                  <div class="message-bubble" id="sim-bubble">
+                    <div id="sim-message"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Как вы оцените это обращение?</h3>
+              <p style="margin:0; color:var(--text-secondary);">Обратите внимание на отправителя, спешку и просьбы внутри текста.</p>
+
+              <div class="choice-buttons">
+                <button type="button" class="btn btn-danger" id="sim-btn-scam">✕ Это мошенники</button>
+                <button type="button" class="btn btn-teal" id="sim-btn-safe">✓ Это безопасно</button>
+              </div>
+
+              <div id="sim-feedback" class="sim-feedback" hidden aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тест -->
+    <section class="section section--white" id="quiz-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Часть 2 • Контрольный тест</span>
+            <h2>Проверьте себя (8 вопросов)</h2>
+            <p class="lead">Ответьте на жизненные вопросы и получите пояснение к каждому варианту.</p>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#quiz-section">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div class="quiz-box">
+          <div id="quiz-card">
+            <strong id="quiz-progress" style="color: var(--accent-blue);">Вопрос 1 из 8</strong>
+            <h3 id="quiz-question-text" style="margin-top: 10px;"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-feedback" class="sim-feedback" hidden aria-live="polite"></div>
+          </div>
+
+          <div id="quiz-result" hidden style="text-align:center; padding: 24px 12px;">
+            <h3>Тест завершён!</h3>
+            <p id="quiz-score-text" class="lead" style="margin-bottom: 24px;"></p>
+            <button type="button" class="btn btn-primary" id="quiz-restart-btn">Пройти тест ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Портал «Цифровой помощник»</h3>
+          <p style="color: var(--text-on-dark-muted); margin: 0; font-size: 0.92rem;">Практический тренажёр цифровой грамотности для старшего поколения.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Обучение</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная страница</a></li>
+            <li><a href="schemes.html">Энциклопедия схем</a></li>
+            <li><a href="guides.html">Пошаговые уроки</a></li>
+            <li><a href="simulator.html">Тренажёр и тест</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Справочник</h3>
+          <ul class="footer-links">
+            <li><a href="glossary.html">Словарь терминов</a></li>
+            <li><a href="glossary.html#faq">Частые вопросы</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="emergency.html">Экстренный план (SOS)</a></li>
+            <li><a href="emergency.html#memo">Памятка для печати (А4)</a></li>
+            <li><span style="color:#FFFFFF;">Полиция: 102 / 112</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Проект «Цифровой помощник»</span>
+        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

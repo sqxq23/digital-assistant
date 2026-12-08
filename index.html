@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цифровой помощник — Портал защиты пожилых людей от кибермошенников</title>
+  <meta name="description" content="Общественно-образовательный портал «Цифровой помощник»: схемы телефонного и интернет-обмана, пошаговые уроки защиты, тренажёр, словарь и экстренная помощь.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти сразу к основному содержанию</a>
+
+  <!-- Верхняя панель доступности -->
+  <div class="utility-bar" role="region" aria-label="Настройки чтения и горячие телефоны">
+    <div class="container utility-bar__inner">
+      <div class="utility-hotline">
+        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+        <span aria-hidden="true">•</span>
+        <span>Банк: номер с оборота карты</span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Размер шрифта">
+          <span class="a11y-group__title">Шрифт:</span>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true" title="Обычный">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false" title="Крупный">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false" title="Очень крупный">А++</button>
+        </div>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false">
+          <span class="tts-label">Озвучить страницу</span>
+        </button>
+        <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тёмно-синяя шапка сайта с 7 вкладками -->
+  <header class="site-header">
+    <div class="container site-header__top">
+      <a href="index.html" class="brand">
+        <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Цифровой помощник</span>
+          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+        </span>
+      </a>
+
+      <div class="header-cta">
+        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">
+        Меню ☰
+      </button>
+    </div>
+
+    <div class="site-nav-wrap" id="site-nav-wrap">
+      <div class="container">
+        <nav class="site-nav" aria-label="Главное меню сайта">
+          <a href="index.html" aria-current="page">Главная</a>
+          <a href="schemes.html">Схемы обмана</a>
+          <a href="guides.html">Уроки защиты</a>
+          <a href="simulator.html">Тренажёр</a>
+          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="about.html">О проекте</a>
+          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Главный тёмно-синий экран -->
+    <section class="hero-navy">
+      <div class="container hero-navy__grid">
+        <div>
+          <div class="hero-badge">Обновлённый справочник 2026 года • Бесплатно и без рекламы</div>
+          <h1>Защищаем сбережения и спокойствие старшего поколения от цифрового обмана</h1>
+          <p class="hero-navy__lead">
+            Понятный портал для пожилых людей и их близких: актуальная база мошеннических схем, пошаговые уроки, тренировка на реальных примерах звонков и СМС, а также план действий в экстренной ситуации.
+          </p>
+          <div class="hero-actions">
+            <a href="simulator.html" class="btn btn-light">Пройти тренажёр ситуаций</a>
+            <a href="schemes.html" class="btn btn-outline-light">Изучить схемы обмана</a>
+          </div>
+          <div class="hero-rule-box">
+            <strong>Главное правило безопасности:</strong> настоящий сотрудник банка, полиции или Госуслуг <u>никогда</u> не спрашивает код из СМС, не запрещает советоваться с семьёй и не просит перевести деньги на «безопасный счёт».
+          </div>
+        </div>
+
+        <aside class="hero-media">
+          <img src="images/hero-couple.jpg" alt="Пожилая пара спокойно просматривает сообщения на смартфоне за чашкой чая">
+          <div class="hero-media__caption">
+            <div class="metric-item">
+              <strong>8 схем обмана</strong>
+              <span>подробный разбор по шагам</span>
+            </div>
+            <div class="metric-item">
+              <strong>7 разделов сайта</strong>
+              <span>уроки, словарь, тест и памятка</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Актуальные предупреждения (как на реальном информационном портале) -->
+    <section class="section" id="alerts">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Предупреждения месяца</span>
+            <h2>Какие уловки сейчас встречаются чаще всего</h2>
+            <p class="lead">Собрали свежие сценарии злоумышленников, на которые чаще всего жалуются пенсионеры и их семьи.</p>
+          </div>
+          <button type="button" class="listen-btn" data-listen-target="#alerts">
+            <span class="listen-label">Прослушать раздел</span>
+          </button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card--navy-top">
+            <div class="card-meta">
+              <span class="tag tag--danger">Звонки</span>
+              <span>Актуально</span>
+            </div>
+            <h3>«Продление договора на сим-карту»</h3>
+            <p>Звонят якобы от сотового оператора и пугают отключением номера, чтобы выманить код для входа на Госуслуги.</p>
+            <a href="schemes.html#scheme-sim" class="card-link">Читать разбор схемы →</a>
+          </article>
+
+          <article class="card card--navy-top">
+            <div class="card-meta">
+              <span class="tag tag--danger">Мессенджеры</span>
+              <span>Актуально</span>
+            </div>
+            <h3>«Списки жильцов» и файлы .apk</h3>
+            <p>В домовые чаты и личные сообщения присылают файл с расширением <code>.apk</code> под видом фото или списка льгот — это вирус.</p>
+            <a href="schemes.html#scheme-apk" class="card-link">Как не попасться →</a>
+          </article>
+
+          <article class="card card--navy-top">
+            <div class="card-meta">
+              <span class="tag">СМС и доставка</span>
+              <span>Актуально</span>
+            </div>
+            <h3>«Курьер с письмом» и замена домофона</h3>
+            <p>Просят назвать 4 или 6 цифр из СМС якобы для выдачи ключа от подъезда, сверки счётчиков или получения посылки.</p>
+            <a href="schemes.html#scheme-courier" class="card-link">Смотреть пример →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Разделы портала -->
+    <section class="section section--white" id="directory">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <span class="eyebrow">Навигация по порталу</span>
+            <h2>Все разделы сайта «Цифровой помощник»</h2>
+            <p class="lead">Переходите в нужный раздел в зависимости от вашей задачи — от спокойного обучения до срочной проверки звонка.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Вкладка 2</span>
+            <h3>Схемы обмана</h3>
+            <p>Полная энциклопедия популярных легенд мошенников с фильтром по телефону, СМС, мессенджерам и сайтам.</p>
+            <a href="schemes.html" class="card-link">Открыть каталог схем →</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">Вкладка 3</span>
+            <h3>Уроки защиты</h3>
+            <p>Пять понятных уроков с отметкой прогресса: настройка телефона, Госуслуги, самозапрет на кредиты и защита карт.</p>
+            <a href="guides.html" class="card-link">Перейти к урокам →</a>
+          </article>
+
+          <article class="card">
+            <span class="tag tag--teal">Вкладка 4</span>
+            <h3>Тренажёр и тест</h3>
+            <p>Практика на 8 экранах телефона с разбором уловок и контрольный тест на 8 жизненных вопросов.</p>
+            <a href="simulator.html" class="card-link">Начать тренировку →</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">Вкладка 5</span>
+            <h3>Словарь и вопросы</h3>
+            <p>Простые объяснения слов «фишинг», «CVC», «дипфейк» и ответы на самые частые вопросы старшего поколения.</p>
+            <a href="glossary.html" class="card-link">Открыть словарь →</a>
+          </article>
+
+          <article class="card">
+            <span class="tag tag--danger">Вкладка 6</span>
+            <h3>Что делать (SOS)</h3>
+            <p>Спокойный пошаговый план спасения, если вы уже назвали код или перевели деньги, плюс памятка на А4 для печати.</p>
+            <a href="emergency.html" class="card-link">Открыть план действий →</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">Вкладка 7</span>
+            <h3>О проекте и проверка</h3>
+            <p>Миссия проекта, материалы для центров долголетия и быстрая проверка подозрительного сообщения.</p>
+            <a href="about.html" class="card-link">Подробнее о проекте →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок для семьи с реальной фотографией -->
+    <section class="section" id="family">
+      <div class="container">
+        <div class="feature-split">
+          <div class="feature-split__img">
+            <img src="images/family-help.jpg" alt="Дочь спокойно помогает пожилому отцу настроить планшет дома на диване">
+          </div>
+          <div>
+            <span class="eyebrow">Для детей, внуков и социальных работников</span>
+            <h2>Как помочь пожилым близким защититься без ссор и тревоги</h2>
+            <p>Запугивать не нужно — гораздо эффективнее за один спокойный вечер настроить базовую защиту телефона и договориться о семейном правиле.</p>
+            <ul class="check-list">
+              <li>Оформите вместе <strong>самозапрет на кредиты</strong> через Госуслуги или МФЦ.</li>
+              <li>Включите <strong>определитель номера</strong> и двухэтапный пароль в WhatsApp / Telegram.</li>
+              <li>Придумайте <strong>семейное кодовое слово</strong> на случай «срочной просьбы о деньгах».</li>
+              <li>Распечатайте <a href="emergency.html#memo">памятку с важными телефонами</a> и положите у домашнего телефона.</li>
+            </ul>
+            <a href="guides.html" class="btn btn-primary">Открыть пошаговые уроки</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Нижний тёмно-синий призыв -->
+    <section class="section section--navy">
+      <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+        <div style="max-width:680px;">
+          <span class="eyebrow">Подозрительный звонок или СМС прямо сейчас?</span>
+          <h2>Проверьте текст сообщения или перейдите в экстренную инструкцию</h2>
+          <p class="lead">Если вы сомневаетесь в полученном сообщении, вставьте его в наш безопасный анализатор — он подскажет, какие фразы выдают обман.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="about.html#checker" class="btn btn-light">Проверить текст</a>
+          <a href="emergency.html" class="btn btn-danger">Экстренная помощь</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Портал «Цифровой помощник»</h3>
+          <p style="color: var(--text-on-dark-muted); margin: 0; font-size: 0.92rem;">
+            Социально-образовательный проект по обучению людей старшего возраста основам кибербезопасности. Сайт не собирает персональные данные и работает бесплатно.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-title">Обучение</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная страница</a></li>
+            <li><a href="schemes.html">Энциклопедия схем</a></li>
+            <li><a href="guides.html">Пошаговые уроки</a></li>
+            <li><a href="simulator.html">Тренажёр и тест</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Справочник</h3>
+          <ul class="footer-links">
+            <li><a href="glossary.html">Словарь терминов</a></li>
+            <li><a href="glossary.html#faq">Частые вопросы</a></li>
+            <li><a href="about.html">О проекте</a></li>
+            <li><a href="about.html#checker">Проверка сообщения</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Помощь</h3>
+          <ul class="footer-links">
+            <li><a href="emergency.html">Экстренный план (SOS)</a></li>
+            <li><a href="emergency.html#memo">Памятка для печати (А4)</a></li>
+            <li><span style="color:#FFFFFF;">Полиция: 102 / 112</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Проект «Цифровой помощник»</span>
+        <span>Информационно-просветительский ресурс • <a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
