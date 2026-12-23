@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Экстренная помощь (SOS) и памятка — Цифровой помощник</title>
-  <meta name="description" content="Спокойный пошаговый план действий, если вы назвали код из СМС, перевели деньги или перешли по подозрительной ссылке, а также памятка для печати.">
+  <meta name="description" content="Чёткий план действий на первые 15 минут, если вы назвали код из СМС, перевели деньги или установили подозрительный файл, плюс памятка на печать А4.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
@@ -18,54 +18,50 @@
   <div class="utility-bar" role="region" aria-label="Настройки чтения">
     <div class="container utility-bar__inner">
       <div class="utility-hotline">
-        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+        <span>Экстренная связь: <strong>112</strong> / <strong>102</strong></span>
+        <span class="utility-hotline__sep" aria-hidden="true">|</span>
+        <span>Банк: <strong>номер с оборота карты</strong></span>
       </div>
       <div class="a11y-controls">
         <div class="a11y-group" role="group" aria-label="Размер шрифта">
           <span class="a11y-group__title">Шрифт:</span>
-          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
-          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
-          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true" title="Обычный">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false" title="Крупный">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false" title="Очень крупный">А++</button>
         </div>
-        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Контраст</button>
         <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
-        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить</span></button>
         <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
       </div>
     </div>
   </div>
 
   <header class="site-header">
-    <div class="container site-header__top">
+    <div class="container site-header__row">
       <a href="index.html" class="brand">
         <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
-          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect width="48" height="48" rx="12" fill="#24456E" stroke="#E2B466" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#15263C" stroke="#F1F6FC" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#F2C97D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand__text">
           <span class="brand__name">Цифровой помощник</span>
-          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+          <span class="brand__sub">Защита старшего поколения</span>
         </span>
       </a>
-      <div class="header-cta">
-        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
-      </div>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
-    </div>
-
-    <div class="site-nav-wrap" id="site-nav-wrap">
-      <div class="container">
-        <nav class="site-nav" aria-label="Главное меню сайта">
+      <nav class="site-nav-wrap" id="site-nav-wrap" aria-label="Главное меню сайта">
+        <div class="site-nav">
           <a href="index.html">Главная</a>
-          <a href="schemes.html">Схемы обмана</a>
-          <a href="guides.html">Уроки защиты</a>
+          <a href="schemes.html">Схемы</a>
+          <a href="guides.html">Уроки</a>
           <a href="simulator.html">Тренажёр</a>
-          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="glossary.html">Словарь</a>
           <a href="about.html">О проекте</a>
-          <a href="emergency.html" class="nav-sos" aria-current="page">Что делать (SOS)</a>
-        </nav>
-      </div>
+          <a href="emergency.html" class="nav-sos" aria-current="page">Помощь (SOS)</a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -94,10 +90,10 @@
 
         <div class="sos-card">
           <div class="sos-scenarios" role="group" aria-label="Выбор ситуации">
-            <button type="button" class="sos-scenario-btn" data-sos="code" aria-pressed="true">Назвал код из СМС / пароль</button>
-            <button type="button" class="sos-scenario-btn" data-sos="money" aria-pressed="false">Перевёл деньги / назвал карту</button>
-            <button type="button" class="sos-scenario-btn" data-sos="link" aria-pressed="false">Перешёл по ссылке / поставил .apk</button>
-            <button type="button" class="sos-scenario-btn" data-sos="messenger" aria-pressed="false">Взломали WhatsApp / Telegram</button>
+            <button type="button" class="sos-scenario-btn" data-sos="code" aria-pressed="true">Назвал код / пароль</button>
+            <button type="button" class="sos-scenario-btn" data-sos="money" aria-pressed="false">Перевёл деньги / карту</button>
+            <button type="button" class="sos-scenario-btn" data-sos="link" aria-pressed="false">Открыл ссылку / .apk</button>
+            <button type="button" class="sos-scenario-btn" data-sos="messenger" aria-pressed="false">Взломали мессенджер</button>
           </div>
 
           <h3 id="sos-title">Если вы назвали код из СМС или пароль</h3>
@@ -107,17 +103,17 @@
 
           <div class="grid-3">
             <div class="card" style="background: var(--navy-50);">
-              <strong style="color: var(--danger); font-size:1.25rem;">Оборот карты</strong>
+              <strong style="color: var(--danger); font-size:1.2rem;">Оборот карты</strong>
               <strong>Горячая линия вашего банка</strong>
               <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">Звоните строго по номеру, напечатанному на задней стороне пластиковой карты.</p>
             </div>
             <div class="card" style="background: var(--navy-50);">
-              <strong style="color: var(--danger); font-size:1.25rem;">102 или 112</strong>
+              <strong style="color: var(--danger); font-size:1.2rem;">102 или 112</strong>
               <strong>Полиция и единая служба</strong>
               <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">Бесплатный вызов с любого телефона для подачи заявления и получения талона.</p>
             </div>
             <div class="card" style="background: var(--navy-50);">
-              <strong style="color: var(--navy-800); font-size:1.25rem;">МФЦ / «Мои документы»</strong>
+              <strong style="color: var(--navy-800); font-size:1.2rem;">МФЦ / «Мои документы»</strong>
               <strong>Восстановление Госуслуг</strong>
               <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">Сотрудники помогут восстановить доступ и оформить самозапрет с паспортом.</p>
             </div>
@@ -126,7 +122,6 @@
       </div>
     </section>
 
-    <!-- Памятка для печати -->
     <section class="section section--white" id="memo">
       <div class="container">
         <div class="section-header no-print">
@@ -202,6 +197,7 @@
             <li><a href="glossary.html">Словарь терминов</a></li>
             <li><a href="glossary.html#faq">Частые вопросы</a></li>
             <li><a href="about.html">О проекте</a></li>
+            <li><a href="about.html#checker">Проверка сообщения</a></li>
           </ul>
         </div>
         <div>
@@ -215,7 +211,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Проект «Цифровой помощник»</span>
-        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+        <span>Бесплатный образовательный портал • <a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
       </div>
     </div>
   </footer>

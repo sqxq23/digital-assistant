@@ -18,54 +18,50 @@
   <div class="utility-bar" role="region" aria-label="Настройки чтения">
     <div class="container utility-bar__inner">
       <div class="utility-hotline">
-        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+        <span>Экстренная связь: <strong>112</strong> / <strong>102</strong></span>
+        <span class="utility-hotline__sep" aria-hidden="true">|</span>
+        <span>Банк: <strong>номер с оборота карты</strong></span>
       </div>
       <div class="a11y-controls">
         <div class="a11y-group" role="group" aria-label="Размер шрифта">
           <span class="a11y-group__title">Шрифт:</span>
-          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
-          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
-          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true" title="Обычный">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false" title="Крупный">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false" title="Очень крупный">А++</button>
         </div>
-        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Контраст</button>
         <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
-        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить</span></button>
         <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
       </div>
     </div>
   </div>
 
   <header class="site-header">
-    <div class="container site-header__top">
+    <div class="container site-header__row">
       <a href="index.html" class="brand">
         <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
-          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect width="48" height="48" rx="12" fill="#24456E" stroke="#E2B466" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#15263C" stroke="#F1F6FC" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#F2C97D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand__text">
           <span class="brand__name">Цифровой помощник</span>
-          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+          <span class="brand__sub">Защита старшего поколения</span>
         </span>
       </a>
-      <div class="header-cta">
-        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
-      </div>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
-    </div>
-
-    <div class="site-nav-wrap" id="site-nav-wrap">
-      <div class="container">
-        <nav class="site-nav" aria-label="Главное меню сайта">
+      <nav class="site-nav-wrap" id="site-nav-wrap" aria-label="Главное меню сайта">
+        <div class="site-nav">
           <a href="index.html">Главная</a>
-          <a href="schemes.html">Схемы обмана</a>
-          <a href="guides.html" aria-current="page">Уроки защиты</a>
+          <a href="schemes.html">Схемы</a>
+          <a href="guides.html" aria-current="page">Уроки</a>
           <a href="simulator.html">Тренажёр</a>
-          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="glossary.html">Словарь</a>
           <a href="about.html">О проекте</a>
-          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
-        </nav>
-      </div>
+          <a href="emergency.html" class="nav-sos">Помощь (SOS)</a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -76,7 +72,7 @@
           <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Уроки защиты</span>
         </nav>
         <h1>Пошаговые уроки цифровой безопасности</h1>
-        <p class="lead">Пять спокойных уроков без сложных технических терминов. Проходите их в удобном темпе — отметки сохраняются автоматически.</p>
+        <p class="lead">Пять спокойных уроков без сложных технических терминов. Проходите их в удобном темпе — отметки сохраняются автоматически и пополняют ваш Индекс защиты.</p>
       </div>
     </section>
 
@@ -93,14 +89,13 @@
         </div>
 
         <div class="guide-tabs" role="tablist" aria-label="Уроки">
-          <button type="button" class="guide-tab" role="tab" aria-selected="true" data-guide="phone" id="tab-phone" aria-controls="panel-phone">Урок 1. Звонки <span class="guide-tab__done" hidden>✓</span></button>
-          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="sms" id="tab-sms" aria-controls="panel-sms">Урок 2. СМС и Госуслуги <span class="guide-tab__done" hidden>✓</span></button>
-          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="messengers" id="tab-messengers" aria-controls="panel-messengers">Урок 3. Мессенджеры <span class="guide-tab__done" hidden>✓</span></button>
-          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="cards" id="tab-cards" aria-controls="panel-cards">Урок 4. Карты и сайты <span class="guide-tab__done" hidden>✓</span></button>
-          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="passwords" id="tab-passwords" aria-controls="panel-passwords">Урок 5. Пароли и блокнот <span class="guide-tab__done" hidden>✓</span></button>
+          <button type="button" class="guide-tab" role="tab" aria-selected="true" data-guide="phone" id="tab-phone" aria-controls="panel-phone">1. Звонки <span class="guide-tab__done" hidden>✓</span></button>
+          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="sms" id="tab-sms" aria-controls="panel-sms">2. СМС и Госуслуги <span class="guide-tab__done" hidden>✓</span></button>
+          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="messengers" id="tab-messengers" aria-controls="panel-messengers">3. Мессенджеры <span class="guide-tab__done" hidden>✓</span></button>
+          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="cards" id="tab-cards" aria-controls="panel-cards">4. Карты и сайты <span class="guide-tab__done" hidden>✓</span></button>
+          <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="passwords" id="tab-passwords" aria-controls="panel-passwords">5. Пароли и блокнот <span class="guide-tab__done" hidden>✓</span></button>
         </div>
 
-        <!-- Урок 1 -->
         <article class="guide-panel" role="tabpanel" id="panel-phone" aria-labelledby="tab-phone" data-guide-panel="phone">
           <h2>Урок 1. Как спокойно отвечать на подозрительные звонки</h2>
           <p class="lead">Мошенники рассчитывают на вежливость и растерянность. Главное — помнить, что вы имеете полное право закончить любой неприятный звонок за секунду.</p>
@@ -113,7 +108,6 @@
           <button type="button" class="btn btn-primary mark-guide-done" data-guide-id="phone" aria-pressed="false">Отметить урок как изученный</button>
         </article>
 
-        <!-- Урок 2 -->
         <article class="guide-panel" role="tabpanel" id="panel-sms" aria-labelledby="tab-sms" data-guide-panel="sms" hidden>
           <h2>Урок 2. Коды из СМС, Госуслуги и самозапрет на кредиты</h2>
           <p class="lead">Четыре или шесть цифр из СМС — это такой же ключ от вашего имущества, как ключ от входной двери в квартиру.</p>
@@ -126,7 +120,6 @@
           <button type="button" class="btn btn-primary mark-guide-done" data-guide-id="sms" aria-pressed="false">Отметить урок как изученный</button>
         </article>
 
-        <!-- Урок 3 -->
         <article class="guide-panel" role="tabpanel" id="panel-messengers" aria-labelledby="tab-messengers" data-guide-panel="messengers" hidden>
           <h2>Урок 3. Безопасное общение в WhatsApp и Telegram</h2>
           <p class="lead">Преступники часто взламывают аккаунты реальных людей и рассылают сообщения их друзьям и родственникам.</p>
@@ -139,7 +132,6 @@
           <button type="button" class="btn btn-primary mark-guide-done" data-guide-id="messengers" aria-pressed="false">Отметить урок как изученный</button>
         </article>
 
-        <!-- Урок 4 -->
         <article class="guide-panel" role="tabpanel" id="panel-cards" aria-labelledby="tab-cards" data-guide-panel="cards" hidden>
           <h2>Урок 4. Банковские карты, покупки и проверка сайтов</h2>
           <p class="lead">Чтобы спокойно платить за ЖКХ и заказывать лекарства, достаточно соблюдать три простых правила.</p>
@@ -152,7 +144,6 @@
           <button type="button" class="btn btn-primary mark-guide-done" data-guide-id="cards" aria-pressed="false">Отметить урок как изученный</button>
         </article>
 
-        <!-- Урок 5 -->
         <article class="guide-panel" role="tabpanel" id="panel-passwords" aria-labelledby="tab-passwords" data-guide-panel="passwords" hidden>
           <div class="feature-split" style="padding:0; border:none; box-shadow:none;">
             <div class="feature-split__img">
@@ -196,6 +187,7 @@
             <li><a href="glossary.html">Словарь терминов</a></li>
             <li><a href="glossary.html#faq">Частые вопросы</a></li>
             <li><a href="about.html">О проекте</a></li>
+            <li><a href="about.html#checker">Проверка сообщения</a></li>
           </ul>
         </div>
         <div>
@@ -209,7 +201,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Проект «Цифровой помощник»</span>
-        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+        <span>Бесплатный образовательный портал • <a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
       </div>
     </div>
   </footer>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>О проекте и проверка сообщения — Цифровой помощник</title>
-  <meta name="description" content="Информация о просветительском проекте «Цифровой помощник», материалы для занятий с пенсионерами и безопасная проверка подозрительного текста.">
+  <meta name="description" content="Информация о просветительском проекте «Цифровой помощник», паспорт проекта, материалы для занятий и безопасный анализатор подозрительных сообщений.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
@@ -18,54 +18,50 @@
   <div class="utility-bar" role="region" aria-label="Настройки чтения">
     <div class="container utility-bar__inner">
       <div class="utility-hotline">
-        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+        <span>Экстренная связь: <strong>112</strong> / <strong>102</strong></span>
+        <span class="utility-hotline__sep" aria-hidden="true">|</span>
+        <span>Банк: <strong>номер с оборота карты</strong></span>
       </div>
       <div class="a11y-controls">
         <div class="a11y-group" role="group" aria-label="Размер шрифта">
           <span class="a11y-group__title">Шрифт:</span>
-          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
-          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
-          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true" title="Обычный">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false" title="Крупный">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false" title="Очень крупный">А++</button>
         </div>
-        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Контраст</button>
         <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
-        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить</span></button>
         <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
       </div>
     </div>
   </div>
 
   <header class="site-header">
-    <div class="container site-header__top">
+    <div class="container site-header__row">
       <a href="index.html" class="brand">
         <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
-          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect width="48" height="48" rx="12" fill="#24456E" stroke="#E2B466" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#15263C" stroke="#F1F6FC" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#F2C97D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand__text">
           <span class="brand__name">Цифровой помощник</span>
-          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+          <span class="brand__sub">Защита старшего поколения</span>
         </span>
       </a>
-      <div class="header-cta">
-        <a href="#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
-      </div>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
-    </div>
-
-    <div class="site-nav-wrap" id="site-nav-wrap">
-      <div class="container">
-        <nav class="site-nav" aria-label="Главное меню сайта">
+      <nav class="site-nav-wrap" id="site-nav-wrap" aria-label="Главное меню сайта">
+        <div class="site-nav">
           <a href="index.html">Главная</a>
-          <a href="schemes.html">Схемы обмана</a>
-          <a href="guides.html">Уроки защиты</a>
+          <a href="schemes.html">Схемы</a>
+          <a href="guides.html">Уроки</a>
           <a href="simulator.html">Тренажёр</a>
-          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="glossary.html">Словарь</a>
           <a href="about.html" aria-current="page">О проекте</a>
-          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
-        </nav>
-      </div>
+          <a href="emergency.html" class="nav-sos">Помощь (SOS)</a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -86,12 +82,12 @@
           <article class="card card--navy-top">
             <span class="tag">Принцип 1</span>
             <h3>Без страшилок и упрёков</h3>
-            <p>Мы не запугиваем статистикой, а спокойно объясняем логику злоумышленников — когда человек понимает уловку, страх уходит сам.</p>
+            <p>Мы не запугиваем, а спокойно объясняем логику злоумышленников — когда человек понимает уловку, страх уходит сам.</p>
           </article>
           <article class="card card--navy-top">
             <span class="tag">Принцип 2</span>
             <h3>Удобство для зрения и слуха</h3>
-            <p>В верхней части каждой страницы доступны увеличение шрифта, режим высокого контраста и голосовая озвучка текста.</p>
+            <p>В верхней части каждой страницы доступны увеличение шрифта, режим высокого контраста, расширение строк и голосовая озвучка.</p>
           </article>
           <article class="card card--navy-top">
             <span class="tag tag--teal">Принцип 3</span>
@@ -102,21 +98,28 @@
       </div>
     </section>
 
-    <!-- Анализатор подозрительного сообщения -->
     <section class="section section--white" id="checker">
       <div class="container">
         <div class="section-header">
           <div class="section-header__text">
             <span class="eyebrow">Полезный инструмент</span>
-            <h2>Быстрая проверка подозрительного текста или звонка</h2>
-            <p class="lead">Перескажите своими словами, что вам сказали по телефону, или вставьте текст СМС. Проверка работает прямо в вашем браузере без отправки данных в сеть.</p>
+            <h2>Анализатор подозрительного сообщения или ссылки</h2>
+            <p class="lead">Вставьте текст СМС, ссылку или перескажите звонок своими словами. Проверка подсветит опасные фразы прямо в вашем браузере без отправки данных в сеть.</p>
           </div>
           <button type="button" class="listen-btn" data-listen-target="#checker">
             <span class="listen-label">Прослушать раздел</span>
           </button>
         </div>
 
-        <div class="card" style="max-width: 820px;">
+        <div class="card" style="max-width: 860px;">
+          <p style="margin: 0 0 8px 0; font-size: 0.9rem; color: var(--text-secondary);"><strong>Быстрая проверка на примере:</strong></p>
+          <div class="checker-presets">
+            <button type="button" class="checker-preset-btn" data-checker-sample="Звонит оператор связи, говорит что сегодня истекает договор на сим-карту и нужно срочно продиктовать код из СМС.">Звонок о сим-карте</button>
+            <button type="button" class="checker-preset-btn" data-checker-sample="Госуслуги: подозрительный вход! Срочно позвоните на +7 (901) 555-01-48 или перейдите по ссылке gosuslugi-zashchita-rf.xyz">СМС «Госуслуги»</button>
+            <button type="button" class="checker-preset-btn" data-checker-sample="Покупатель просит назвать три цифры с оборота карты CVC и срок действия карты, чтобы якобы перевести задаток.">Запрос CVC с карты</button>
+            <button type="button" class="checker-preset-btn" data-checker-sample="Напоминаем о записи к терапевту в поликлинику №4 завтра в 10:30, кабинет 214. Возьмите полис.">Запись к врачу</button>
+          </div>
+
           <form id="phrase-check-form">
             <div class="form-field" style="margin-bottom: 16px;">
               <label for="phrase-input">Что написано в сообщении или что сказал звонящий?</label>
@@ -129,25 +132,46 @@
       </div>
     </section>
 
-    <!-- Полезные официальные ресурсы -->
     <section class="section" id="resources">
       <div class="container">
         <div class="section-header">
           <div class="section-header__text">
-            <span class="eyebrow">Надёжные источники</span>
-            <h2>Для кружков, библиотек и самостоятельного изучения</h2>
-            <p class="lead">Материалы портала можно свободно использовать на уроках компьютерной грамотности в советах ветеранов и центрах активного долголетия.</p>
+            <span class="eyebrow">Для презентации и занятий</span>
+            <h2>Паспорт проекта и надёжные источники</h2>
+            <p class="lead">Материалы портала можно свободно использовать на уроках компьютерной грамотности в советах ветеранов, библиотеках и центрах активного долголетия.</p>
           </div>
         </div>
 
         <div class="grid-2">
           <article class="card">
-            <h3>Что можно распечатать для занятий</h3>
-            <p>Откройте страницу <a href="emergency.html#memo">«Памятка для печати (А4)»</a> — она автоматически убирает лишнее меню при печати на принтере и оставляет крупный читаемый лист с правилами и местом для семейных номеров.</p>
+            <h3>Паспорт проекта «Цифровой помощник»</h3>
+            <div class="passport-grid">
+              <div class="passport-item">
+                <span>Назначение</span>
+                <strong>Просвещение и профилактика кибермошенничества</strong>
+              </div>
+              <div class="passport-item">
+                <span>Целевая аудитория</span>
+                <strong>Люди старшего возраста и их семьи</strong>
+              </div>
+              <div class="passport-item">
+                <span>Технологии</span>
+                <strong>HTML5, CSS3, Vanilla JS, Web Speech API</strong>
+              </div>
+              <div class="passport-item">
+                <span>Приватность</span>
+                <strong>100% локально в браузере (LocalStorage)</strong>
+              </div>
+            </div>
           </article>
+
           <article class="card">
-            <h3>Официальные порталы финансовой грамотности</h3>
-            <p>Дополнительную государственную информацию всегда можно сверить на официальных ресурсах Банка России по финансовой культуре (<code>fincult.info</code>) и на портале Госуслуги (<code>gosuslugi.ru</code>).</p>
+            <h3>Что можно распечатать и где перепроверять информацию</h3>
+            <p style="margin:0;">Откройте страницу <a href="emergency.html#memo">«Памятка для печати (А4)»</a> — она скрывает меню при печати и оставляет крупный читаемый лист с правилами и местом для семейных номеров.</p>
+            <p style="margin:0;">Государственную информацию всегда можно сверить на официальных порталах:
+              <a href="https://fincult.info" target="_blank" rel="noopener noreferrer">fincult.info (Банк России)</a> и
+              <a href="https://www.gosuslugi.ru" target="_blank" rel="noopener noreferrer">gosuslugi.ru (Госуслуги)</a>.
+            </p>
           </article>
         </div>
       </div>
@@ -176,6 +200,7 @@
             <li><a href="glossary.html">Словарь терминов</a></li>
             <li><a href="glossary.html#faq">Частые вопросы</a></li>
             <li><a href="about.html">О проекте</a></li>
+            <li><a href="about.html#checker">Проверка сообщения</a></li>
           </ul>
         </div>
         <div>
@@ -189,7 +214,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Проект «Цифровой помощник»</span>
-        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+        <span>Бесплатный образовательный портал • <a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
       </div>
     </div>
   </footer>

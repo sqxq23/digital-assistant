@@ -18,54 +18,50 @@
   <div class="utility-bar" role="region" aria-label="Настройки чтения">
     <div class="container utility-bar__inner">
       <div class="utility-hotline">
-        <span>Экстренная связь: <strong>112</strong> / полиция <strong>102</strong></span>
+        <span>Экстренная связь: <strong>112</strong> / <strong>102</strong></span>
+        <span class="utility-hotline__sep" aria-hidden="true">|</span>
+        <span>Банк: <strong>номер с оборота карты</strong></span>
       </div>
       <div class="a11y-controls">
         <div class="a11y-group" role="group" aria-label="Размер шрифта">
           <span class="a11y-group__title">Шрифт:</span>
-          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true">А</button>
-          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false">А+</button>
-          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false">А++</button>
+          <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true" title="Обычный">А</button>
+          <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false" title="Крупный">А+</button>
+          <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false" title="Очень крупный">А++</button>
         </div>
-        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Высокий контраст</button>
+        <button type="button" class="a11y-btn" id="contrast-toggle" aria-pressed="false">Контраст</button>
         <button type="button" class="a11y-btn" id="spacing-toggle" aria-pressed="false">Шире строки</button>
-        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить страницу</span></button>
+        <button type="button" class="a11y-btn" id="tts-global-btn" aria-pressed="false"><span class="tts-label">Озвучить</span></button>
         <span id="tts-status" class="a11y-tts-status" aria-live="polite"></span>
       </div>
     </div>
   </div>
 
   <header class="site-header">
-    <div class="container site-header__top">
+    <div class="container site-header__row">
       <a href="index.html" class="brand">
         <svg class="brand__logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <rect width="48" height="48" rx="10" fill="#1B4278" stroke="#60A5FA" stroke-width="1.5"/>
-          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M19 24.5L22.5 28L29.5 21" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect width="48" height="48" rx="12" fill="#24456E" stroke="#E2B466" stroke-width="1.5"/>
+          <path d="M24 9L12 14.5V23.5C12 31.3 17.1 38.4 24 40.5C30.9 38.4 36 31.3 36 23.5V14.5L24 9Z" fill="#15263C" stroke="#F1F6FC" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L29.5 21" stroke="#F2C97D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand__text">
           <span class="brand__name">Цифровой помощник</span>
-          <span class="brand__tagline">Образовательный портал цифровой безопасности старшего поколения</span>
+          <span class="brand__sub">Защита старшего поколения</span>
         </span>
       </a>
-      <div class="header-cta">
-        <a href="about.html#checker" class="btn btn-outline-light btn-sm">Проверить сообщение</a>
-      </div>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav-wrap">Меню ☰</button>
-    </div>
-
-    <div class="site-nav-wrap" id="site-nav-wrap">
-      <div class="container">
-        <nav class="site-nav" aria-label="Главное меню сайта">
+      <nav class="site-nav-wrap" id="site-nav-wrap" aria-label="Главное меню сайта">
+        <div class="site-nav">
           <a href="index.html">Главная</a>
-          <a href="schemes.html" aria-current="page">Схемы обмана</a>
-          <a href="guides.html">Уроки защиты</a>
+          <a href="schemes.html" aria-current="page">Схемы</a>
+          <a href="guides.html">Уроки</a>
           <a href="simulator.html">Тренажёр</a>
-          <a href="glossary.html">Словарь и вопросы</a>
+          <a href="glossary.html">Словарь</a>
           <a href="about.html">О проекте</a>
-          <a href="emergency.html" class="nav-sos">Что делать (SOS)</a>
-        </nav>
-      </div>
+          <a href="emergency.html" class="nav-sos">Помощь (SOS)</a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -83,12 +79,15 @@
     <section class="section" id="schemes-catalog">
       <div class="container">
         <div class="section-header">
-          <div class="filter-bar" role="group" aria-label="Фильтр по каналу связи">
-            <button type="button" class="filter-btn" data-scheme-filter="all" aria-pressed="true">Все схемы (8)</button>
-            <button type="button" class="filter-btn" data-scheme-filter="calls" aria-pressed="false">Телефонные звонки</button>
-            <button type="button" class="filter-btn" data-scheme-filter="sms" aria-pressed="false">СМС и Госуслуги</button>
-            <button type="button" class="filter-btn" data-scheme-filter="messengers" aria-pressed="false">Мессенджеры</button>
-            <button type="button" class="filter-btn" data-scheme-filter="sites" aria-pressed="false">Сайты и файлы</button>
+          <div>
+            <div class="filter-bar" role="group" aria-label="Фильтр по каналу связи">
+              <button type="button" class="filter-btn" data-scheme-filter="all" aria-pressed="true">Все схемы (8)</button>
+              <button type="button" class="filter-btn" data-scheme-filter="calls" aria-pressed="false">Телефонные звонки</button>
+              <button type="button" class="filter-btn" data-scheme-filter="sms" aria-pressed="false">СМС и Госуслуги</button>
+              <button type="button" class="filter-btn" data-scheme-filter="messengers" aria-pressed="false">Мессенджеры</button>
+              <button type="button" class="filter-btn" data-scheme-filter="sites" aria-pressed="false">Сайты и файлы</button>
+            </div>
+            <p id="schemes-visible-count" class="lead" style="font-size: 0.92rem;" aria-live="polite">Показано схем: 8 из 8</p>
           </div>
           <button type="button" class="listen-btn" data-listen-target="#schemes-catalog">
             <span class="listen-label">Прослушать раздел</span>
@@ -134,7 +133,7 @@
             </div>
           </article>
 
-          <article class="scheme-card" data-scheme-category="sms" id="scheme-courier">
+          <article class="scheme-card" data-scheme-category="sms calls" id="scheme-courier">
             <span class="tag tag--danger">СМС и звонки</span>
             <h2 style="margin-top:8px;">3. «Посылка / заказное письмо / замена домофона или счётчиков»</h2>
             <div class="scheme-columns">
@@ -210,7 +209,7 @@
             </div>
           </article>
 
-          <article class="scheme-card" data-scheme-category="sites" id="scheme-apk">
+          <article class="scheme-card" data-scheme-category="messengers sites" id="scheme-apk">
             <span class="tag tag--danger">Мессенджеры и файлы</span>
             <h2 style="margin-top:8px;">7. Вирусный файл .apk под видом «фото» или «списка»</h2>
             <div class="scheme-columns">
@@ -274,6 +273,7 @@
             <li><a href="glossary.html">Словарь терминов</a></li>
             <li><a href="glossary.html#faq">Частые вопросы</a></li>
             <li><a href="about.html">О проекте</a></li>
+            <li><a href="about.html#checker">Проверка сообщения</a></li>
           </ul>
         </div>
         <div>
@@ -287,7 +287,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Проект «Цифровой помощник»</span>
-        <span><a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
+        <span>Бесплатный образовательный портал • <a href="#top" style="color:#FFFFFF;">Наверх ↑</a></span>
       </div>
     </div>
   </footer>
