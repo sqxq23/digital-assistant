@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Цифровой помощник — Общая логика для всех 7 страниц сайта
+   Цифровой помощник — Обновлённая интерактивная логика портала
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'digital_assistant_prefs_v2';
+  const STORAGE_KEY = 'digital_assistant_prefs_v3';
+  const LEGACY_STORAGE_KEY = 'digital_assistant_prefs_v2';
   const DATA = window.DIGITAL_ASSISTANT_DATA || {};
 
   const state = {
@@ -13,12 +14,15 @@
     contrast: 'default',
     spacing: 'normal',
     completedGuides: [],
+    simSolvedIds: [],
     simIndex: 0,
     simResults: {},
     sosScenario: 'code',
     quizIndex: 0,
     quizScore: 0,
+    quizBestScore: 0,
     quizAnswered: false,
+    familyChecklist: [],
     memoContacts: {
       familyName: '',
       familyPhone: '',
@@ -26,15 +30,32 @@
     }
   };
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (saved.fontSize) state.fontSize = saved.fontSize;
       if (saved.contrast) state.contrast = saved.contrast;
       if (saved.spacing) state.spacing = saved.spacing;
       if (Array.isArray(saved.completedGuides)) state.completedGuides = saved.completedGuides;
+      if (Array.isArray(saved.simSolvedIds)) {
+        state.simSolvedIds = saved.simSolvedIds;
+        saved.simSolvedIds.forEach((id) => {
+          state.simResults[id] = true;
+        });
+      }
+      if (typeof saved.quizBestScore === 'number') state.quizBestScore = saved.quizBestScore;
+      if (Array.isArray(saved.familyChecklist)) state.familyChecklist = saved.familyChecklist;
       if (saved.memoContacts) {
         state.memoContacts = Object.assign(state.memoContacts, saved.memoContacts);
       }
@@ -50,6 +71,9 @@
         contrast: state.contrast,
         spacing: state.spacing,
         completedGuides: state.completedGuides,
+        simSolvedIds: state.simSolvedIds,
+        quizBestScore: state.quizBestScore,
+        familyChecklist: state.familyChecklist,
         memoContacts: state.memoContacts
       }));
     } catch (_) {
@@ -120,7 +144,7 @@
       if (btn.id === 'tts-global-btn') {
         btn.setAttribute('aria-pressed', 'false');
         const lbl = btn.querySelector('.tts-label');
-        if (lbl) lbl.textContent = 'Озвучить страницу';
+        if (lbl) lbl.textContent = 'Озвучить';
       } else {
         const lbl = btn.querySelector('.listen-label');
         if (lbl) lbl.textContent = 'Прослушать раздел';
@@ -234,27 +258,260 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. Фильтрация схем обмана (schemes.html)
+     4. Интерактивный мастер-помощник «Что сейчас случилось?» (index.html)
+     -------------------------------------------------------------------------- */
+  function initAssistantWizard() {
+    const root = document.getElementById('assistant-wizard');
+    const tree = DATA.assistantTree;
+    if (!root || !tree) return;
+
+    const categoryMeta = [
+      {
+        key: 'call',
+        title: 'Мне звонит незнакомец',
+        desc: 'Якобы банк, полиция, оператор, поликлиника или служба доставки',
+        icon: 'phone',
+        danger: false
+      },
+      {
+        key: 'message',
+        title: 'Пришло СМС или сообщение в чате',
+        desc: 'От Госуслуг, банка, незнакомого номера или от знакомого в мессенджере',
+        icon: 'chat',
+        danger: false
+      },
+      {
+        key: 'link',
+        title: 'Прислали ссылку, выплату или файл',
+        desc: 'Конкурс голосования, «компенсация», файл .apk или ввод карты',
+        icon: 'link',
+        danger: false
+      },
+      {
+        key: 'happened',
+        title: 'Я уже назвал код или перевёл деньги',
+        desc: 'Нужен срочный пошаговый план спасения на первые 15 минут',
+        icon: 'alert',
+        danger: true
+      }
+    ];
+
+    function getIconSvg(name) {
+      if (name === 'phone') {
+        return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+      }
+      if (name === 'chat') {
+        return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+      }
+      if (name === 'link') {
+        return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      }
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    }
+
+    function renderStep1() {
+      root.innerHTML = `
+        <span class="assistant-step-label">Шаг 1 из 2 • Выберите ситуацию</span>
+        <h3>Что произошло прямо сейчас?</h3>
+        <p class="lead">Нажмите на подходящий вариант — помощник сразу подскажет, есть ли риск обмана и что делать.</p>
+        <div class="assistant-choices">
+          ${categoryMeta.map((item) => `
+            <button type="button" class="assistant-choice" data-wizard-cat="${item.key}">
+              <span class="assistant-choice__icon ${item.danger ? 'assistant-choice__icon--danger' : ''}">
+                ${getIconSvg(item.icon)}
+              </span>
+              <span>
+                <span class="assistant-choice__title">${item.title}</span>
+                <span class="assistant-choice__desc">${item.desc}</span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      root.querySelectorAll('[data-wizard-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => renderStep2(btn.getAttribute('data-wizard-cat')));
+      });
+    }
+
+    function renderStep2(catKey) {
+      const branch = tree[catKey];
+      if (!branch) return;
+
+      root.innerHTML = `
+        <span class="assistant-step-label">Шаг 2 из 2 • Уточнение</span>
+        <h3>${escapeHtml(branch.title)}</h3>
+        <div class="assistant-choices">
+          ${branch.options.map((opt) => `
+            <button type="button" class="assistant-choice" data-wizard-opt="${opt.id}">
+              <span>
+                <span class="assistant-choice__title">${escapeHtml(opt.title)}</span>
+                <span class="assistant-choice__desc">${escapeHtml(opt.desc)}</span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+        <div style="margin-top: 16px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="wizard-back-btn">← Назад к выбору ситуации</button>
+        </div>
+      `;
+
+      document.getElementById('wizard-back-btn').addEventListener('click', renderStep1);
+      root.querySelectorAll('[data-wizard-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const optId = btn.getAttribute('data-wizard-opt');
+          const opt = branch.options.find((o) => o.id === optId);
+          if (opt) renderVerdict(catKey, opt);
+        });
+      });
+    }
+
+    function renderVerdict(catKey, opt) {
+      const levelClass = opt.level === 'safe'
+        ? 'assistant-verdict--safe'
+        : opt.level === 'warn'
+          ? 'assistant-verdict--warn'
+          : 'assistant-verdict--danger';
+
+      const tagClass = opt.level === 'safe'
+        ? 'tag--teal'
+        : opt.level === 'warn'
+          ? 'tag--gold'
+          : 'tag--danger';
+
+      const tagLabel = opt.level === 'safe'
+        ? 'Риск низкий'
+        : opt.level === 'warn'
+          ? 'Требует проверки'
+          : 'Опасность обмана';
+
+      root.innerHTML = `
+        <span class="tag ${tagClass}">${tagLabel}</span>
+        <div class="assistant-verdict ${levelClass}">
+          <h3 style="margin-bottom: 8px;">${escapeHtml(opt.verdictTitle)}</h3>
+          <p style="margin: 0 0 12px 0;">${escapeHtml(opt.summary)}</p>
+          <strong>Что сделать прямо сейчас:</strong>
+          <ol style="margin: 8px 0 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+            ${opt.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ol>
+          <div class="assistant-verdict__actions">
+            <a href="${opt.primaryLink.href}" class="btn ${opt.level === 'danger' ? 'btn-danger' : 'btn-primary'} btn-sm">${escapeHtml(opt.primaryLink.label)}</a>
+            <a href="${opt.secondaryLink.href}" class="btn btn-secondary btn-sm">${escapeHtml(opt.secondaryLink.label)}</a>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top: 16px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="wizard-prev-btn">← Другой вариант ответа</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="wizard-reset-btn">Проверить новую ситуацию</button>
+        </div>
+      `;
+
+      document.getElementById('wizard-prev-btn').addEventListener('click', () => renderStep2(catKey));
+      document.getElementById('wizard-reset-btn').addEventListener('click', renderStep1);
+    }
+
+    renderStep1();
+  }
+
+  /* --------------------------------------------------------------------------
+     5. Панель «Индекс защиты семьи» (index.html)
+     -------------------------------------------------------------------------- */
+  function updateProtectionIndexUI() {
+    const percentEl = document.getElementById('protection-percent');
+    if (!percentEl) return;
+
+    const totalGuides = 5;
+    const totalSims = (DATA.simulatorScenarios && DATA.simulatorScenarios.length) || 8;
+    const totalQuiz = (DATA.quizQuestions && DATA.quizQuestions.length) || 8;
+    const totalFamily = 4;
+
+    const guidesDone = Math.min(state.completedGuides.length, totalGuides);
+    const simsDone = Math.min(state.simSolvedIds.length, totalSims);
+    const quizBest = Math.min(state.quizBestScore, totalQuiz);
+    const familyDone = Math.min(state.familyChecklist.length, totalFamily);
+
+    const score = Math.round(
+      (familyDone / totalFamily) * 60 +
+      (guidesDone / totalGuides) * 20 +
+      (simsDone / totalSims) * 10 +
+      (quizBest / totalQuiz) * 10
+    );
+
+    percentEl.textContent = `${score}%`;
+
+    const fillEl = document.getElementById('protection-fill');
+    if (fillEl) fillEl.style.width = `${score}%`;
+
+    const badgeEl = document.getElementById('protection-level-badge');
+    if (badgeEl) {
+      if (score >= 80) badgeEl.textContent = 'Надёжная семейная защита';
+      else if (score >= 45) badgeEl.textContent = 'Базовая защита настроена';
+      else badgeEl.textContent = 'Начальный уровень защиты';
+    }
+
+    const statGuides = document.getElementById('stat-guides');
+    const statSim = document.getElementById('stat-sim');
+    const statQuiz = document.getElementById('stat-quiz');
+    if (statGuides) statGuides.textContent = `${guidesDone} из ${totalGuides}`;
+    if (statSim) statSim.textContent = `${simsDone} из ${totalSims}`;
+    if (statQuiz) statQuiz.textContent = `${quizBest} из ${totalQuiz}`;
+
+    document.querySelectorAll('[data-family-check]').forEach((cb) => {
+      const id = cb.getAttribute('data-family-check');
+      cb.checked = state.familyChecklist.includes(id);
+    });
+  }
+
+  function initProtectionIndex() {
+    const checkboxes = document.querySelectorAll('[data-family-check]');
+    if (!checkboxes.length && !document.getElementById('protection-percent')) return;
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const id = cb.getAttribute('data-family-check');
+        const idx = state.familyChecklist.indexOf(id);
+        if (cb.checked && idx === -1) state.familyChecklist.push(id);
+        else if (!cb.checked && idx !== -1) state.familyChecklist.splice(idx, 1);
+        saveState();
+        updateProtectionIndexUI();
+      });
+    });
+
+    updateProtectionIndexUI();
+  }
+
+  /* --------------------------------------------------------------------------
+     6. Фильтрация схем обмана (schemes.html) — поддержка мульти-категорий
      -------------------------------------------------------------------------- */
   function initSchemeFilters() {
     const buttons = document.querySelectorAll('[data-scheme-filter]');
     const cards = document.querySelectorAll('[data-scheme-category]');
     if (!buttons.length || !cards.length) return;
 
+    function matchesCategory(card, filter) {
+      if (filter === 'all') return true;
+      const cats = (card.getAttribute('data-scheme-category') || '').trim().split(/\s+/);
+      return cats.includes(filter);
+    }
+
+    const countEl = document.getElementById('schemes-visible-count');
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-scheme-filter');
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
         cards.forEach((card) => {
-          const cat = card.getAttribute('data-scheme-category');
-          card.hidden = filter !== 'all' && cat !== filter;
+          const visible = matchesCategory(card, filter);
+          card.hidden = !visible;
+          if (visible) shown += 1;
         });
+        if (countEl) countEl.textContent = `Показано схем: ${shown} из ${cards.length}`;
       });
     });
   }
 
   /* --------------------------------------------------------------------------
-     5. Уроки защиты (guides.html)
+     7. Уроки защиты (guides.html)
      -------------------------------------------------------------------------- */
   function updateGuideProgressUI() {
     const tabs = document.querySelectorAll('.guide-tab');
@@ -289,13 +546,16 @@
     const panels = document.querySelectorAll('.guide-panel');
     if (!tabs.length) return;
 
+    function activateTab(target) {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-guide') === target)));
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute('data-guide-panel') !== target;
+      });
+    }
+
     tabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-guide');
-        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        panels.forEach((p) => {
-          p.hidden = p.getAttribute('data-guide-panel') !== target;
-        });
+        activateTab(tab.getAttribute('data-guide'));
       });
 
       tab.addEventListener('keydown', (e) => {
@@ -308,6 +568,12 @@
         tabs[nextIdx].click();
       });
     });
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedTab = params.get('tab');
+    if (requestedTab && document.querySelector(`.guide-tab[data-guide="${requestedTab}"]`)) {
+      activateTab(requestedTab);
+    }
 
     document.querySelectorAll('.mark-guide-done').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -324,7 +590,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. Тренажёр «Распознай обман» (simulator.html)
+     8. Тренажёр «Распознай обман» (simulator.html)
      -------------------------------------------------------------------------- */
   function renderSimulatorDots() {
     const container = document.getElementById('sim-dots');
@@ -338,7 +604,9 @@
       btn.textContent = String(idx + 1);
       btn.setAttribute('aria-label', `Ситуация ${idx + 1}: ${sc.channel}`);
       if (idx === state.simIndex) btn.setAttribute('aria-current', 'true');
-      if (state.simResults[sc.id] === true) btn.classList.add('is-solved');
+      if (state.simResults[sc.id] === true || state.simSolvedIds.includes(sc.id)) {
+        btn.classList.add('is-solved');
+      }
       btn.addEventListener('click', () => {
         state.simIndex = idx;
         renderSimulator(false, null);
@@ -371,7 +639,7 @@
     const badge = document.getElementById('sim-score-badge');
     if (!badge || !DATA.simulatorScenarios) return;
     const total = DATA.simulatorScenarios.length;
-    const solved = Object.values(state.simResults).filter(Boolean).length;
+    const solved = state.simSolvedIds.length;
     badge.textContent = `Распознано верно: ${solved} из ${total}`;
   }
 
@@ -404,6 +672,10 @@
     } else {
       const isCorrect = userGuessedScam === sc.isScam;
       state.simResults[sc.id] = isCorrect;
+      if (isCorrect && !state.simSolvedIds.includes(sc.id)) {
+        state.simSolvedIds.push(sc.id);
+        saveState();
+      }
       renderSimulatorDots();
       updateSimulatorScore();
 
@@ -413,15 +685,20 @@
       feedbackEl.hidden = false;
       feedbackEl.className = 'sim-feedback ' + (isCorrect ? 'sim-feedback--correct' : 'sim-feedback--wrong');
 
-      const heading = isCorrect ? 'Отлично! Вы всё определили верно.' : 'Обратите внимание — здесь есть подвох.';
-      const flagsHtml = sc.flags.map((f) => `<li>${f}</li>`).join('');
+      const heading = isCorrect
+        ? '✓ Отлично! Вы всё определили верно.'
+        : sc.isScam
+          ? '✕ Будьте внимательны — это уловка мошенников.'
+          : '✕ Здесь подвоха нет — это безопасное обращение.';
+
+      const flagsHtml = sc.flags.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
       const hasNext = state.simIndex < DATA.simulatorScenarios.length - 1;
 
       feedbackEl.innerHTML = `
         <strong>${heading}</strong>
-        <p style="margin: 8px 0;"><strong>${sc.verdictTitle}.</strong> ${sc.explanation}</p>
+        <p style="margin: 8px 0;"><strong>${escapeHtml(sc.verdictTitle)}.</strong> ${escapeHtml(sc.explanation)}</p>
         <ul style="margin: 10px 0 0 0; padding-left: 20px;">${flagsHtml}</ul>
-        <p style="margin: 12px 0 16px;"><strong>Как поступить:</strong> ${sc.safeAction}</p>
+        <p style="margin: 12px 0 16px;"><strong>Как поступить:</strong> ${escapeHtml(sc.safeAction)}</p>
         <button type="button" class="btn btn-primary btn-sm" id="sim-next-btn">
           ${hasNext ? 'Следующая ситуация →' : 'Пройти тренажёр с начала'}
         </button>
@@ -445,7 +722,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     7. Тест «Проверьте себя» (simulator.html)
+     9. Тест «Проверьте себя» (simulator.html) — исправленный фидбек при ошибке
      -------------------------------------------------------------------------- */
   function renderQuiz() {
     const questions = DATA.quizQuestions;
@@ -456,8 +733,12 @@
     if (state.quizIndex >= questions.length) {
       card.hidden = true;
       resultBox.hidden = false;
+      if (state.quizScore > state.quizBestScore) {
+        state.quizBestScore = state.quizScore;
+        saveState();
+      }
       const ratio = state.quizScore / questions.length;
-      const praise = ratio >= 0.7
+      const praise = ratio >= 0.75
         ? 'Отличный результат! Вы уверенно распознаёте уловки мошенников.'
         : 'Хорошее начало! Рекомендуем ещё раз заглянуть в раздел «Схемы обмана» и попробовать снова.';
       document.getElementById('quiz-score-text').textContent =
@@ -509,9 +790,14 @@
     const feedbackEl = document.getElementById('quiz-feedback');
     feedbackEl.hidden = false;
     feedbackEl.className = 'sim-feedback ' + (isCorrect ? 'sim-feedback--correct' : 'sim-feedback--wrong');
+    const verdictPrefix = isCorrect
+      ? '✓ Верно!'
+      : `✕ Неверно — правильный вариант №${q.correctIndex + 1}.`;
+
     const isLast = state.quizIndex === DATA.quizQuestions.length - 1;
     feedbackEl.innerHTML = `
-      <p style="margin: 0 0 14px 0;">${q.explanation}</p>
+      <strong style="display:block; margin-bottom: 6px;">${verdictPrefix}</strong>
+      <p style="margin: 0 0 14px 0;">${escapeHtml(q.explanation)}</p>
       <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn">
         ${isLast ? 'Посмотреть итог' : 'Следующий вопрос →'}
       </button>
@@ -537,7 +823,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     8. Словарь терминов с поиском (glossary.html)
+     10. Словарь терминов с поиском (glossary.html)
      -------------------------------------------------------------------------- */
   function renderGlossary(query = '') {
     const listEl = document.getElementById('glossary-list');
@@ -559,10 +845,10 @@
     listEl.innerHTML = filtered.map((item) => `
       <article class="card card--navy-top">
         <div class="card-meta">
-          <span class="tag">${item.tag}</span>
+          <span class="tag">${escapeHtml(item.tag)}</span>
         </div>
-        <h3 style="margin-bottom: 4px;">${item.term}</h3>
-        <p style="margin: 0; color: var(--text-secondary);">${item.plain}</p>
+        <h3 style="margin-bottom: 4px;">${escapeHtml(item.term)}</h3>
+        <p style="margin: 0; color: var(--text-secondary);">${escapeHtml(item.plain)}</p>
       </article>
     `).join('');
   }
@@ -579,7 +865,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     9. Экстренная помощь и Памятка (emergency.html)
+     11. Экстренная помощь и Памятка (emergency.html)
      -------------------------------------------------------------------------- */
   function renderSosPlan(key) {
     state.sosScenario = key;
@@ -603,7 +889,7 @@
       li.innerHTML = `
         <label for="${id}">
           <input type="checkbox" id="${id}">
-          <span><strong>Шаг ${idx + 1}.</strong> ${stepText}</span>
+          <span><strong>Шаг ${idx + 1}.</strong> ${escapeHtml(stepText)}</span>
         </label>
       `;
       list.appendChild(li);
@@ -616,7 +902,12 @@
       sosBtns.forEach((btn) => {
         btn.addEventListener('click', () => renderSosPlan(btn.getAttribute('data-sos')));
       });
-      renderSosPlan('code');
+      const params = new URLSearchParams(window.location.search);
+      const requestedPlan = params.get('plan');
+      const initialPlan = (requestedPlan && DATA.emergencyPlans && DATA.emergencyPlans[requestedPlan])
+        ? requestedPlan
+        : 'code';
+      renderSosPlan(initialPlan);
     }
 
     const fields = [
@@ -642,51 +933,143 @@
   }
 
   /* --------------------------------------------------------------------------
-     10. Проверка подозрительного сообщения (about.html)
+     12. Расширенный анализатор сообщений и ссылок (about.html)
      -------------------------------------------------------------------------- */
+  function buildHighlightedTextHtml(originalText, patterns) {
+    const matches = [];
+    patterns.forEach((rx) => {
+      const globalRx = new RegExp(rx.source, 'gi');
+      let m;
+      while ((m = globalRx.exec(originalText)) !== null) {
+        if (m[0]) {
+          matches.push({ start: m.index, end: m.index + m[0].length });
+        }
+        if (m[0].length === 0) globalRx.lastIndex += 1;
+      }
+    });
+
+    if (!matches.length) return escapeHtml(originalText);
+
+    matches.sort((a, b) => a.start - b.start || b.end - a.end);
+    const merged = [];
+    matches.forEach((curr) => {
+      const prev = merged[merged.length - 1];
+      if (!prev || curr.start > prev.end) {
+        merged.push({ start: curr.start, end: curr.end });
+      } else if (curr.end > prev.end) {
+        prev.end = curr.end;
+      }
+    });
+
+    let html = '';
+    let cursor = 0;
+    merged.forEach((range) => {
+      html += escapeHtml(originalText.slice(cursor, range.start));
+      html += `<span class="red-flag-highlight">${escapeHtml(originalText.slice(range.start, range.end))}</span>`;
+      cursor = range.end;
+    });
+    html += escapeHtml(originalText.slice(cursor));
+    return html;
+  }
+
   function initPhraseChecker() {
     const form = document.getElementById('phrase-check-form');
     const input = document.getElementById('phrase-input');
     const result = document.getElementById('phrase-result');
     if (!form || !input || !result) return;
 
-    const redSignals = [
-      { words: ['безопасный счёт', 'безопасный счет', 'резервный счёт', 'резервный счет'], msg: 'Упоминается «безопасный» или «резервный» счёт — это самая частая легенда мошенников.' },
-      { words: ['код из смс', 'код', 'смс', 'цифры'], msg: 'Просят цифры или код из СМС — называть его нельзя никому и никогда.' },
-      { words: ['центробанк', 'цб рф', 'следователь', 'прокуратура', 'фсб', 'мвд'], msg: 'Пугают звонком из Центробанка или правоохранительных органов — положите трубку.' },
-      { words: ['срочно', 'прямо сейчас', 'заблокируют', 'никому не говорите', 'тайна'], msg: 'На вас давят спешкой и просят никому не рассказывать — верный признак обмана.' },
-      { words: ['продление', 'сим-карт', 'договор связи', 'полис омс'], msg: 'Легенда о «продлении договора» сим-карты или полиса используется для кражи доступа к Госуслугам.' },
-      { words: ['проголосуй', 'конкурс', '.apk', 'anydesk', 'teamviewer'], msg: 'Подозрительная ссылка, голосование или просьба установить программу — не нажимайте.' }
+    const rules = [
+      {
+        regex: /безопасн[а-яё]*\s+сч[её]т|резервн[а-яё]*\s+сч[её]т|защищ[её]нн[а-яё]*\s+сч[её]т/i,
+        msg: 'Упоминается «безопасный» или «резервный» счёт — таких счетов в банках не существует.'
+      },
+      {
+        regex: /код\s+из\s+смс|продикту[а-яё]*\s+(?:\d+\s+)?(?:цифр|код)|продиктов[а-яё]*\s+(?:\d+\s+)?(?:цифр|код)|наз(?:ов[а-яё]*|вать)\s+(?:\d+\s+)?(?:цифр|код)|смс-?код|4\s+цифр|6\s+цифр/i,
+        msg: 'Запрашивают цифры или код из СМС — называть его по телефону нельзя никогда.'
+      },
+      {
+        regex: /центробанк|цб\s+рф|следовател|прокуратур|фсб|мвд|полици[а-яё]*|служб[а-яё]*\s+безопасност/i,
+        msg: 'Ссылаются на Центробанк, службу безопасности или правоохранительные органы — положите трубку.'
+      },
+      {
+        regex: /срочно|прямо\s+сейчас|немедленно|заблокир[а-яё]*|осталось\s+\d+\s+минут|никому\s+не\s+говор|тайна/i,
+        msg: 'Используют спешку, угрозу блокировки или требуют никому не рассказывать — верный приём манипуляции.'
+      },
+      {
+        regex: /продлен[а-яё]*\s+(?:договор|сим)|продлить\s+(?:договор|сим)|истека[а-яё]*\s+(?:срок|договор)|сим-?карт|договор\s+связи|полис\s+омс|замен[а-яё]*\s+(?:домофон|сч[её]тчик)|электронн[а-яё]*\s+очеред/i,
+        msg: 'Предлог «продления сим-карты / полиса» или «замены домофона / счётчиков» часто используют для кражи доступа к Госуслугам.'
+      },
+      {
+        regex: /\.apk\b|anydesk|teamviewer|rustdesk|удалённ[а-яё]*\s+доступ|удаленн[а-яё]*\s+доступ|установ[а-яё]*\s+(?:программ|приложен)/i,
+        msg: 'Упоминается файл .apk или программа удалённого доступа — устанавливать их по просьбе звонящих нельзя.'
+      },
+      {
+        regex: /\bcvc\b|\bcvv\b|три\s+цифр[а-яё]*\s+с\s+оборот|обратн[а-яё]*\s+сторон[а-яё]*\s+карт|срок\s+действи[а-яё]*\s+карт|пин-?код/i,
+        msg: 'Просят три цифры с оборота карты (CVC), срок действия или ПИН-код — для получения перевода они не нужны.'
+      },
+      {
+        regex: /проголосуй|конкурс[а-яё]*\s+рисунк|одолж[а-яё]*\s+до\s+завтра|разбил[а-яё]*\s+телефон|срочно\s+перевед/i,
+        msg: 'Типичная фраза со взломанного аккаунта знакомого в мессенджере — сначала позвоните человеку голосом.'
+      },
+      {
+        regex: /компенсаци[а-яё]*\s+пенсионер|выплат[а-яё]*\s+каждому|выигр|приз\s+за\s+опрос/i,
+        msg: 'Обещают лёгкую «компенсацию» или выигрыш — проверяйте льготы только на gosuslugi.ru или в МФЦ.'
+      },
+      {
+        regex: /(?:https?:\/\/)?[a-z0-9.-]+\.(?:xyz|top|click|online|site|club|icu|vip|buzz)\b|(?:gosuslugi|sber|vtb)-[a-z0-9.-]+/i,
+        msg: 'Обнаружена подозрительная ссылка или поддельный домен (.xyz, .top, .online и похожие).'
+      },
+      {
+        regex: /(?:\+7|8)\s*\(?\s*9\d{2}\s*\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/i,
+        msg: 'В тексте указан обычный мобильный номер — официальные организации и Госуслуги не принимают звонки поддержки на мобильные номера.'
+      }
     ];
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = input.value.trim().toLowerCase();
-      if (!text) {
+    function runCheck() {
+      const rawText = input.value.trim();
+      if (!rawText) {
         result.hidden = false;
         result.className = 'sim-feedback';
         result.innerHTML = '<strong>Введите текст сообщения или перескажите, что сказал звонящий.</strong>';
         return;
       }
 
-      const matches = redSignals.filter((rule) => rule.words.some((w) => text.includes(w)));
+      const matchedRules = rules.filter((rule) => rule.regex.test(rawText));
       result.hidden = false;
 
-      if (matches.length) {
-        result.className = 'sim-feedback sim-feedback--wrong';
-        const items = matches.map((m) => `<li>${m.msg}</li>`).join('');
+      if (matchedRules.length) {
+        const isHigh = matchedRules.length >= 2;
+        result.className = 'sim-feedback ' + (isHigh ? 'sim-feedback--wrong' : 'sim-feedback--warn');
+        const highlightedHtml = buildHighlightedTextHtml(
+          rawText,
+          matchedRules.map((r) => r.regex)
+        );
+        const itemsHtml = matchedRules.map((m) => `<li>${escapeHtml(m.msg)}</li>`).join('');
         result.innerHTML = `
-          <strong>Обнаружены признаки мошенничества (${matches.length})!</strong>
-          <ul style="margin: 10px 0; padding-left: 20px;">${items}</ul>
-          <p style="margin: 0;"><strong>Совет:</strong> прервите общение, ничего не переводите и при сомнениях перезвоните родным или в банк по номеру на обороте карты.</p>
+          <strong>${isHigh ? 'Высокий риск мошенничества' : 'Обнаружен тревожный признак'} (совпадений: ${matchedRules.length})</strong>
+          <div class="checker-preview" aria-label="Подсвеченные опасные фрагменты">${highlightedHtml}</div>
+          <ul style="margin: 10px 0; padding-left: 20px;">${itemsHtml}</ul>
+          <p style="margin: 0;"><strong>Что делать:</strong> не передавайте коды, не переходите по ссылкам и не переводите деньги. При сомнении позвоните родным или в банк по номеру с оборота карты.</p>
         `;
       } else {
         result.className = 'sim-feedback sim-feedback--correct';
         result.innerHTML = `
           <strong>Явных шаблонных слов не найдено, но сохраняйте бдительность.</strong>
-          <p style="margin: 8px 0 0 0;">Если от вас всё же ждут деньги, пароль, СМС-код или переход по неизвестной ссылке — обязательно проверьте информацию через близких или официальный номер организации.</p>
+          <p style="margin: 8px 0 0 0;">Если от вас всё же ждут деньги, пароль, СМС-код, три цифры с оборота карты или переход по неизвестной ссылке — обязательно проверьте информацию через близких или официальный номер организации.</p>
         `;
       }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCheck();
+    });
+
+    document.querySelectorAll('[data-checker-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        input.value = btn.getAttribute('data-checker-sample') || '';
+        runCheck();
+      });
     });
   }
 
@@ -699,6 +1082,8 @@
     initAccessibilityBar();
     initSpeech();
     initMobileNav();
+    initAssistantWizard();
+    initProtectionIndex();
     initSchemeFilters();
     initGuides();
     initSimulator();
