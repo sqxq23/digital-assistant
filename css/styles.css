@@ -1912,3 +1912,17 @@ h3 { font-size: 1.16rem; }
   .utility-hotline__sep { display: none; }
 }
 .card > h3, .card > p { margin-top: 0; margin-bottom: 0; }
+
+/* Крупный шрифт и узкие экраны: без горизонтальной прокрутки */
+body { overflow-wrap: break-word; }
+.simulator-grid > *, .scheme-columns > *, .grid-2 > *, .grid-3 > *, .passport-grid > * { min-width: 0; }
+.scheme-box, .passport-item, .phone-screen, .card h3 { overflow-wrap: anywhere; }
+.phone-header { flex-wrap: wrap; }
+.search-input { min-width: 0; max-width: 100%; }
+.site-header__row, .site-nav { flex-wrap: wrap; }
+@media (max-width: 920px) {
+  .simulator-grid, .scheme-columns, .grid-2, .grid-3, .passport-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .simulator-shell, .scheme-card, .card { padding-left: 14px; padding-right: 14px; }
+}
