@@ -1901,3 +1901,14 @@ h3 { font-size: 1.16rem; }
     padding: 16pt !important;
   }
 }
+
+/* Исправления вёрстки */
+.guide-step strong:first-child { display: block; margin-bottom: 4px; }
+.card > .tag { align-self: flex-start; }
+.guide-tab, .filter-btn, .sos-scenario-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.guide-tab__done[hidden] { display: none; }
+.section-header > .listen-btn { align-self: center; }
+@media (max-width: 560px) {
+  .utility-hotline__sep { display: none; }
+}
+.card > h3, .card > p { margin-top: 0; margin-bottom: 0; }
