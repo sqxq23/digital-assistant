@@ -2,6 +2,8 @@
 <html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Экстренная помощь (SOS) и памятка — Цифровой помощник</title>
   <meta name="description" content="Чёткий план действий на первые 15 минут, если вы назвали код из СМС, перевели деньги или установили подозрительный файл, плюс памятка на печать А4.">
@@ -155,15 +157,15 @@
               <h3 style="margin-bottom: 4px;">Мои проверенные номера</h3>
               <div class="memo-field">
                 <label for="memo-family-name">Кому позвонить в первую очередь (имя):</label>
-                <input type="text" id="memo-family-name" placeholder="Например: Дочь Елена">
+                <input type="text" id="memo-family-name" maxlength="80" autocomplete="off" placeholder="Например: Дочь Елена">
               </div>
               <div class="memo-field">
                 <label for="memo-family-phone">Телефон близкого человека:</label>
-                <input type="tel" id="memo-family-phone" placeholder="+7 (___) ___-__-__">
+                <input type="tel" id="memo-family-phone" maxlength="80" autocomplete="off" placeholder="+7 (___) ___-__-__">
               </div>
               <div class="memo-field">
                 <label for="memo-bank-phone">Настоящий телефон моего банка (с оборота карты):</label>
-                <input type="tel" id="memo-bank-phone" placeholder="Например: 900 или 8-800-...">
+                <input type="tel" id="memo-bank-phone" maxlength="80" autocomplete="off" placeholder="Например: 900 или 8-800-...">
               </div>
               <p style="margin: 4px 0 0 0; font-size: 0.9rem;">
                 <strong>Единая служба спасения / Полиция:</strong> 112 и 102 (бесплатно)

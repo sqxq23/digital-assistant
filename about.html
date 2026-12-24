@@ -2,6 +2,8 @@
 <html lang="ru" data-font-size="normal" data-contrast="default" data-spacing="normal">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>О проекте и проверка сообщения — Цифровой помощник</title>
   <meta name="description" content="Информация о просветительском проекте «Цифровой помощник», паспорт проекта, материалы для занятий и безопасный анализатор подозрительных сообщений.">
@@ -123,7 +125,7 @@
           <form id="phrase-check-form">
             <div class="form-field" style="margin-bottom: 16px;">
               <label for="phrase-input">Что написано в сообщении или что сказал звонящий?</label>
-              <textarea id="phrase-input" rows="4" placeholder="Например: Звонили из Центробанка, сказали срочно перевести деньги на безопасный счёт и продиктовать код из СМС..."></textarea>
+              <textarea id="phrase-input" rows="4" maxlength="3000" placeholder="Например: Звонили из Центробанка, сказали срочно перевести деньги на безопасный счёт и продиктовать код из СМС..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Проверить на признаки обмана</button>
           </form>
