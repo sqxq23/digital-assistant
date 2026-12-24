@@ -44,21 +44,22 @@
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw);
-      if (saved.fontSize) state.fontSize = saved.fontSize;
-      if (saved.contrast) state.contrast = saved.contrast;
-      if (saved.spacing) state.spacing = saved.spacing;
-      if (Array.isArray(saved.completedGuides)) state.completedGuides = saved.completedGuides;
-      if (Array.isArray(saved.simSolvedIds)) {
-        state.simSolvedIds = saved.simSolvedIds;
-        saved.simSolvedIds.forEach((id) => {
-          state.simResults[id] = true;
-        });
-      }
-      if (typeof saved.quizBestScore === 'number') state.quizBestScore = saved.quizBestScore;
-      if (Array.isArray(saved.familyChecklist)) state.familyChecklist = saved.familyChecklist;
-      if (saved.memoContacts) {
-        state.memoContacts = Object.assign(state.memoContacts, saved.memoContacts);
-      }
+      if (!saved || typeof saved !== 'object') return;
+      const strings = (v) => [...new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [])];
+      if (['normal', 'large', 'xlarge'].includes(saved.fontSize)) state.fontSize = saved.fontSize;
+      if (['default', 'high'].includes(saved.contrast)) state.contrast = saved.contrast;
+      if (['normal', 'wide'].includes(saved.spacing)) state.spacing = saved.spacing;
+      state.completedGuides = strings(saved.completedGuides);
+      state.simSolvedIds = strings(saved.simSolvedIds);
+      state.simSolvedIds.forEach((id) => {
+        state.simResults[id] = true;
+      });
+      if (Number.isFinite(saved.quizBestScore)) state.quizBestScore = Math.max(0, saved.quizBestScore);
+      state.familyChecklist = strings(saved.familyChecklist);
+      Object.keys(state.memoContacts).forEach((key) => {
+        const value = saved.memoContacts && saved.memoContacts[key];
+        if (typeof value === 'string') state.memoContacts[key] = value.slice(0, 80);
+      });
     } catch (_) {
       // Игнорируем ограничения localStorage
     }
@@ -137,6 +138,7 @@
      2. Озвучка текста (Web Speech API, ru-RU)
      -------------------------------------------------------------------------- */
   let activeListenBtn = null;
+  let activeUtterance = null;
 
   function resetListenButtons() {
     document.querySelectorAll('.listen-btn, #tts-global-btn').forEach((btn) => {
@@ -154,6 +156,7 @@
   }
 
   function stopSpeech() {
+    activeUtterance = null;
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -207,11 +210,14 @@
 
     if (status) status.textContent = 'Идёт озвучивание…';
 
+    activeUtterance = utterance;
     utterance.onend = () => {
+      if (activeUtterance !== utterance) return;
       resetListenButtons();
       if (status) status.textContent = '';
     };
     utterance.onerror = () => {
+      if (activeUtterance !== utterance) return;
       resetListenButtons();
       if (status) status.textContent = 'Не удалось запустить озвучку.';
     };
@@ -254,6 +260,13 @@
     toggle.addEventListener('click', () => {
       const isOpen = wrap.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !wrap.classList.contains('is-open')) return;
+      wrap.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
     });
   }
 
@@ -518,7 +531,7 @@
     if (!tabs.length) return;
 
     const total = tabs.length;
-    const doneCount = state.completedGuides.length;
+    const doneCount = Array.from(tabs).filter((t) => state.completedGuides.includes(t.getAttribute('data-guide'))).length;
 
     const textEl = document.getElementById('guides-progress-text');
     const fillEl = document.getElementById('guides-progress-fill');
@@ -547,7 +560,11 @@
     if (!tabs.length) return;
 
     function activateTab(target) {
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-guide') === target)));
+      tabs.forEach((t) => {
+        const selected = t.getAttribute('data-guide') === target;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+      });
       panels.forEach((p) => {
         p.hidden = p.getAttribute('data-guide-panel') !== target;
       });
@@ -571,9 +588,8 @@
 
     const params = new URLSearchParams(window.location.search);
     const requestedTab = params.get('tab');
-    if (requestedTab && document.querySelector(`.guide-tab[data-guide="${requestedTab}"]`)) {
-      activateTab(requestedTab);
-    }
+    const knownTab = Array.from(tabs).some((t) => t.getAttribute('data-guide') === requestedTab);
+    activateTab(knownTab ? requestedTab : tabs[0].getAttribute('data-guide'));
 
     document.querySelectorAll('.mark-guide-done').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -904,7 +920,7 @@
       });
       const params = new URLSearchParams(window.location.search);
       const requestedPlan = params.get('plan');
-      const initialPlan = (requestedPlan && DATA.emergencyPlans && DATA.emergencyPlans[requestedPlan])
+      const initialPlan = (requestedPlan && DATA.emergencyPlans && Object.prototype.hasOwnProperty.call(DATA.emergencyPlans, requestedPlan))
         ? requestedPlan
         : 'code';
       renderSosPlan(initialPlan);
